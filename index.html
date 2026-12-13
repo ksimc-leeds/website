@@ -775,7 +775,7 @@ const vids=[['ymoJ9mCj2PY','Muharram 1448','Sunni–Shia Unity: Excess & Neglect
 $('vids').innerHTML=vids.map(v=>`<a href="https://www.youtube.com/watch?v=${v[0]}"><div class="vt">${v[1]}</div><span>${v[2]}</span></a>`).join('');
 
 // trustees
-const TEAM=[['Rasool Bhamani','President','#164b7d',1],['Sameer Patel','Secretary','#164b7d',1],['Rashid Bhamani','Treasurer','#164b7d',1],['Dr Salim Meghjee','Committee member','#164b7d',1],['Ammaar Rahim','Committee member','#3d8fc6'],['Akeel Bhamani','Committee member','#3d8fc6']];
+const TEAM=[['Rasool Bhamani','President','#164b7d',1],['Sameer Patel','Secretary','#164b7d',1],['Rashid Bhamani','Treasurer','#164b7d',1],['Dr Salim Meghjee','Committee member','#3d8fc6',1],['Ammaar Rahim','Committee member','#3d8fc6'],['Akeel Bhamani','Committee member','#3d8fc6']];
 $('people').innerHTML=TEAM.map(p=>`<div class="mbr" style="--c:${p[2]}"><div class="av">${p[0].replace('Dr ','').split(' ').map(x=>x[0]).join('')}</div><div><b>${p[0]}</b><span class="role">${p[1]}</span>${p[3]?'<i class="tr">(Trustee)</i>':''}</div></div>`).join('');
 
 // forms

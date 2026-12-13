@@ -342,7 +342,8 @@ th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}th{b
 .spot.alt small{color:#dff6ff}
 .spot b{display:block;font:600 22px/1.2 Montserrat,sans-serif;margin:2px 0}
 .spot span{color:#d9ddff;font-size:15px}
-.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.team{grid-template-columns:1fr}}
 .mbr{display:flex;align-items:center;gap:14px;border-radius:16px;padding:16px 18px;background:var(--soft)}
 .mbr .av{flex:none;width:50px;height:50px;margin:0;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--c)}
 .mbr b{display:block;color:var(--head);font-size:17px;line-height:1.2}
@@ -774,7 +775,7 @@ const vids=[['ymoJ9mCj2PY','Muharram 1448','Sunni–Shia Unity: Excess & Neglect
 $('vids').innerHTML=vids.map(v=>`<a href="https://www.youtube.com/watch?v=${v[0]}"><div class="vt">${v[1]}</div><span>${v[2]}</span></a>`).join('');
 
 // trustees
-const TEAM=[['Rasool Bhamani','President','#164b7d',1],['Dr Salim Meghjee','Committee member','#164b7d',1],['Rashid Bhamani','Treasurer','#164b7d',1],['Sameer Patel','Secretary','#164b7d',1],['Akeel Bhamani','Committee member','#3d8fc6'],['Ammaar Rahim','Committee member','#3d8fc6']];
+const TEAM=[['Rasool Bhamani','President','#164b7d',1],['Sameer Patel','Secretary','#164b7d',1],['Rashid Bhamani','Treasurer','#164b7d',1],['Dr Salim Meghjee','Committee member','#164b7d',1],['Ammaar Rahim','Committee member','#3d8fc6'],['Akeel Bhamani','Committee member','#3d8fc6']];
 $('people').innerHTML=TEAM.map(p=>`<div class="mbr" style="--c:${p[2]}"><div class="av">${p[0].replace('Dr ','').split(' ').map(x=>x[0]).join('')}</div><div><b>${p[0]}</b><span class="role">${p[1]}</span>${p[3]?'<i class="tr">(Trustee)</i>':''}</div></div>`).join('');
 
 // forms

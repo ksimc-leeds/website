@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The Baab-ul-Ilm Centre, home of the Khoja Shia Ithna-Asheri Muslim Community of Leeds: prayer times, programmes, Madressa and contact.">
+<title>Baab-ul-Ilm Centre – KSIMC of Leeds</title>
+<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Montserrat;src:url(fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Amiri;src:url(fonts/amiri.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--bg:#fff;--soft:#f3f6fa;--line:#e3e8ef;--ink:#3b4656;--mute:#667085;--head:#123a63;--navy:#164b7d;--deep:#0d2c4d;--sky:#4a9fd8;--acc:#3d8fc6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--head);line-height:1.15;margin:0 0 .5em;font-family:Montserrat,system-ui,sans-serif;letter-spacing:-.01em}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:700}h2{font-size:clamp(26px,3.2vw,38px);font-weight:700}h3{font-size:18px;font-weight:700}
+p{margin:0 0 1em}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:8px;font:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:1.5px solid var(--navy);background:var(--navy);color:#fff;transition:background .2s,color .2s}
+.btn:hover{background:var(--deep);border-color:var(--deep)}
+.btn.acc{background:var(--navy);color:#fff}.btn.out{background:none;border-color:var(--navy);color:var(--navy)}.btn.out:hover{background:var(--navy);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
+.card{border:0;border-radius:16px;padding:26px;background:var(--soft)}.card p{color:var(--mute);margin:0}
+.kick,.eyebrow{display:block;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.lab{display:block;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 14px}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.more{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);text-decoration:none;border-bottom:2px solid var(--acc);padding-bottom:3px}
+.more:hover{color:var(--acc)}
+.sec{padding:64px 0}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+[hidden]{display:none!important}
+[data-view]{display:none}[data-view].on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+label{display:grid;gap:6px;font-weight:600;color:var(--head)}input,textarea{width:100%;min-height:48px;border-radius:8px;border:1px solid #d3dae4;background:#fff;color:var(--ink);font:inherit;font-size:16px;padding:10px 14px}
+.chips button{font-family:inherit}
+</style>
+</head>
+<body>
+
+<style>
+.util{background:var(--soft);font-size:13px;color:var(--mute)}
+.util .wrap{display:flex;align-items:center;gap:16px;justify-content:space-between;min-height:38px}
+.util .dt{display:flex;flex-wrap:wrap;gap:4px 14px;font-weight:500}.util .dt b{color:var(--head);font-weight:600}
+.strip{display:flex;gap:18px;max-width:100%;overflow-x:auto;scrollbar-width:none;font-weight:500}
+.strip div{white-space:nowrap}.strip span{color:var(--mute);font-weight:500;margin-right:6px}
+.strip div{color:var(--head);font-weight:600}.strip .on{color:var(--acc)}
+@media(max-width:760px){.util .wrap{flex-direction:column;align-items:stretch;gap:2px;padding-block:8px}.strip div:nth-child(n+3){display:none}}
+.bar{background:#fff;position:sticky;top:0;z-index:40;box-shadow:0 2px 14px rgba(13,44,77,.07)}
+.bar .wrap{display:flex;align-items:center;gap:10px;min-height:84px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo img{height:56px;width:auto;flex:none;aspect-ratio:400/297;object-fit:contain}
+.lt{min-width:0}.logo b,.logo small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:520px){.bar .wrap{gap:8px;min-height:72px}.logo{gap:8px}.logo img{height:42px}.logo b{font-size:13.5px}.logo small{font-size:11.5px}.bar .hbtn .btn{min-height:40px;padding:0 12px;font-size:14px}.bar #menu{width:36px}.bar .wrap{padding:0 14px}.mnav .top{min-height:56px}.mnav{max-height:calc(100vh - 72px)}}
+.logo b{display:block;font-size:15px;line-height:1.2;color:var(--head);font-weight:700}.logo small{display:block;color:var(--mute);font-size:12.5px;font-weight:500}
+@media(max-width:1180px) and (min-width:1001px){.lt{display:none}}
+@media(max-width:400px){.logo b{font-size:12.5px;letter-spacing:-.01em}.logo small{font-size:11px}.logo img{height:40px}.bar .hbtn .btn{padding:0 11px;font-size:13.5px}}@media(max-width:340px){.lt{display:none}}
+.mnav>ul{display:flex;list-style:none;margin:0;padding:0}
+.mnav li{position:relative}
+.mnav .top{display:flex;align-items:center;gap:6px;min-height:84px;padding:0 14px;color:var(--head);text-decoration:none;font:500 15.5px Montserrat,sans-serif;background:none;border:0;cursor:pointer}
+.mnav .top[aria-current=page]{color:var(--navy);background:#eef4fb}.mnav .top:hover{color:var(--acc)}
+.mnav .top svg{transition:transform .2s}
+.drop{display:none;position:absolute;left:0;top:100%;min-width:250px;background:#fff;list-style:none;margin:0;padding:10px 0;border-radius:0 0 12px 12px;box-shadow:0 18px 34px rgba(13,44,77,.14)}
+.drop a{display:block;padding:10px 22px;text-decoration:none;color:var(--ink);font-size:15px}.drop a:hover{background:var(--soft);color:var(--navy)}
+@media(min-width:1001px){.mnav li:hover .drop,.mnav li:focus-within .drop{display:block}}
+.hbtn{display:flex;gap:10px;margin-left:14px}.hbtn .btn{min-height:44px;padding:0 22px}
+#menu{display:none;width:46px;height:46px;padding:0;border:0;border-radius:8px;background:none;color:var(--head);cursor:pointer}
+@media(max-width:1000px){#menu{display:grid;place-items:center}.hbtn .btn.out{display:none}.hbtn{margin-left:0}.hbtn .btn{padding:0 16px}
+ .mnav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;max-height:calc(100vh - 84px);overflow:auto;padding-bottom:14px;box-shadow:0 16px 30px rgba(13,44,77,.14)}
+ .mnav.open{display:block}.mnav>ul{flex-direction:column}
+ .mnav .top{min-height:56px;width:100%;justify-content:space-between;padding:0 24px;border-top:1px solid var(--line)}
+ .drop{position:static;box-shadow:none;border-radius:0;background:var(--soft);padding:4px 0}.drop a{padding:12px 36px}
+ li.open .drop{display:block}li.open .top svg{transform:rotate(180deg)}}
+@media(max-width:400px){.hbtn .btn{padding:0 12px;font-size:14px}}
+.side{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;background:var(--navy);border-radius:14px 0 0 14px;padding:8px 0;box-shadow:0 10px 26px rgba(13,44,77,.25)}
+.side a{display:grid;place-items:center;width:54px;height:50px;color:#fff;position:relative}.side a:hover{background:rgba(255,255,255,.1)}
+.side svg{width:24px;height:24px}
+.side a span{position:absolute;right:60px;white-space:nowrap;background:var(--deep);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s}
+.side a:hover span,.side a:focus-visible span{opacity:1}
+@media(max-width:1000px){.side{display:none}}
+</style>
+
+<div class="util"><div class="wrap">
+<div class="dt"><b id="gd"></b><span id="hd"></span></div>
+<div class="strip" id="strip" aria-label="Next prayer times"></div>
+</div></div>
+
+<header class="bar"><div class="wrap">
+<a class="logo" href="#home"><img src="logo-crop.png" alt="Baab-ul-Ilm"><span class="lt"><b>The KSIMC of Leeds</b><small>Baab-ul-Ilm Centre</small></span></a>
+<nav class="mnav" id="nav" aria-label="Main"><ul id="navul"></ul></nav>
+<div class="hbtn"><a class="btn out" href="#live">Watch live</a><a class="btn" href="https://givealittle.co/campaigns/66aec8e3-f413-4e62-aac0-0ed92408ac64" target="_blank" rel="noopener">Donate</a></div>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+
+<nav class="side" aria-label="Quick contact">
+<a href="tel:07813037441"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>07813 037441</span></a>
+<a href="mailto:info@baabulilm.co.uk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>info@baabulilm.co.uk</span></a>
+<a href="#prayer-times"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Prayer times</span></a>
+<a href="#" data-wa><svg viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z" fill="#25d366"/><path d="M9 7.5c-.3 0-.7.1-.9.5-.4.6-.7 1.4-.4 2.4.6 1.8 2.3 3.9 4.6 4.9 1.1.5 2 .4 2.6-.2.4-.4.5-.9.4-1.2l-1.7-.9c-.2-.1-.5 0-.6.2l-.5.6c-.9-.3-2-1.3-2.4-2.3l.5-.5c.2-.2.2-.5.1-.7l-.8-1.6c-.1-.2-.3-.3-.5-.3z" fill="#fff"/></svg><span>WhatsApp community</span></a>
+<a href="https://www.instagram.com/baabulilm_leeds/"><svg viewBox="0 0 24 24"><defs><linearGradient id="igs" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9a23b"/><stop offset=".5" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" fill="url(#igs)"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17" cy="7" r="1.1" fill="#fff"/></svg><span>Instagram</span></a>
+<a href="https://www.youtube.com/@baabulilmleeds"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e5383b"/><path d="M10 9v6l5-3z" fill="#fff"/></svg><span>YouTube</span></a>
+<a href="https://wa.me/447813037441?text=Salaam%20Alaikum%2C%20I%27m%20messaging%20about%20Ask%20a%20Sheikh%20a%20Question%20on%20the%20Baab-ul-Ilm%20website.%20My%20question%20is%3A%20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M10 10a2 2 0 1 1 2.8 1.8c-.5.3-.8.6-.8 1.2"/><circle cx="12" cy="15.6" r=".4" fill="currentColor"/></svg><span>Ask a Sheikh a question</span></a>
+<a href="https://givealittle.co/campaigns/66aec8e3-f413-4e62-aac0-0ed92408ac64" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Donate</span></a>
+</nav>
+
+<main>
+<!-- HOME -->
+<div data-view="home">
+<style>
+.hero{padding:28px 0 0}
+.hpanel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:28px;overflow:hidden;background:var(--deep);color:#fff;min-height:440px}
+.hpanel .tx{padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.hpanel .kick{color:#cfe3f5;letter-spacing:.2em}
+.hpanel h1{color:#fff;text-transform:uppercase;font-size:clamp(30px,3.6vw,46px);line-height:1.12;margin-bottom:18px}
+.hpanel .hl{color:#7cc0ee;font-size:clamp(19px,2vw,24px);font-weight:600;margin:0 0 4px}
+.hpanel p{color:#c9d6e5;margin:0 0 28px;max-width:30em}
+.hlinks{display:grid;margin:0 0 28px;max-width:420px;border-top:1px solid rgba(255,255,255,.15)}
+.hlinks a{display:flex;justify-content:space-between;color:#fff;text-decoration:none;font-weight:600;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.15)}.hlinks a:hover{color:#7cc0ee}
+.hpanel .btn{background:none;border-color:#7cc0ee;color:#fff}.hpanel .btn:hover{background:#fff;color:var(--deep);border-color:#fff}
+.hpanel .btn.w{background:#fff;border-color:#fff;color:var(--deep)}.hpanel .btn.w:hover{background:#7cc0ee;border-color:#7cc0ee}
+.hpanel .im{background:url(centre-rear.jpg) center/cover}
+.hpanel .im::before{content:"";display:block;height:100%;background:linear-gradient(90deg,var(--deep),rgba(13,44,77,0) 35%)}
+@media(max-width:860px){.hpanel{grid-template-columns:1fr;min-height:0}.hpanel .im{order:-1;aspect-ratio:16/10}.hpanel .im::before{background:linear-gradient(0deg,var(--deep),rgba(13,44,77,0) 40%)}}
+.pray{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:32px;align-items:center;padding-block:32px 4px}
+.pray h2{margin:0}
+.ptl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ptl div{padding:18px 10px;text-align:center;border-left:1px solid var(--line)}.ptl div:first-child{border-left:0}
+.ptl span{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.ptl b{display:block;font-size:clamp(20px,2.3vw,28px);color:var(--head);font-weight:700;margin-top:4px}
+.ptl .on{background:var(--navy)}.ptl .on span{color:#bcd8f0}.ptl .on b{color:#fff}
+@media(max-width:860px){.pray{grid-template-columns:1fr;gap:18px}}
+@media(max-width:520px){.ptl div{padding:14px 2px}.ptl span{font-size:9.5px;letter-spacing:.06em}.ptl b{font-size:17px}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,5vw,72px);align-items:start}
+.split .pic{border-radius:24px;background:var(--soft);padding:24px;display:grid;place-items:center}
+.split .pic img{width:100%;height:auto;display:block}
+.split p{color:var(--mute)}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.shead{max-width:640px;margin-bottom:34px}.shead p{color:var(--mute);margin:0}
+.shead.c{text-align:center;margin-inline:auto}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:1000px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.pillars{grid-template-columns:1fr}}
+.pillars a{display:flex;flex-direction:column;gap:10px;padding:28px 26px;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(13,44,77,.05);text-decoration:none;transition:background .2s,transform .2s}
+.pillars a:hover{background:#fff;box-shadow:0 14px 30px rgba(13,44,77,.1);transform:translateY(-3px)}
+.pillars i{width:52px;height:52px;border-radius:14px;background:#eaf2fa;display:grid;place-items:center;color:var(--navy);margin-bottom:8px}
+.pillars a.photo{justify-content:flex-end;min-height:420px;color:#fff;background:linear-gradient(180deg,rgba(13,44,77,0) 30%,rgba(13,44,77,.92) 78%),var(--img) var(--pos,center 22%)/cover var(--deep)}
+@media(min-width:1001px){.pillars a{min-height:400px}.pillars a.photo{background-position:center,var(--dpos,58% 18%)}}
+.pillars a.photo:hover{background:linear-gradient(180deg,rgba(13,44,77,0) 25%,rgba(13,44,77,.95) 75%),var(--img) var(--pos,center 22%)/cover var(--deep)}
+.pillars a.photo h3{color:#fff}.pillars a.photo p{color:#d6e2ef;flex:none}.pillars a.photo .more{color:#fff;border-color:#7cc0ee}
+.pillars a[data-office]{background:linear-gradient(160deg,var(--navy),var(--deep));color:#fff}.pillars a[data-office]:hover{background:linear-gradient(160deg,#1b5891,var(--deep))}.pillars a[data-office] h3{color:#fff}.pillars a[data-office] p{color:#c9d6e5}.pillars a[data-office] i{background:rgba(255,255,255,.12);color:#fff}.pillars a[data-office] .more{color:#fff;border-color:#7cc0ee}
+.pillars h3{margin:0}.pillars p{margin:0 0 6px;color:var(--mute);font-size:15px;flex:1}
+.pillars .more{align-self:flex-start;font-size:13px}
+.wo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:900px){.wo{grid-template-columns:1fr}}
+.wapanel{border-radius:24px;padding:34px 30px;color:#fff;background:linear-gradient(160deg,var(--navy),var(--deep));position:sticky;top:110px}
+.wapanel .kick{color:#9fd0f2}.wapanel h3{color:#fff;font-size:24px;line-height:1.25}.wapanel p{color:#c9d6e5}
+.wapanel .btn{background:#25d366;border-color:#25d366;color:#06331a;margin-top:8px}.wapanel .btn:hover{background:#fff;border-color:#fff}
+.wapanel hr{border:0;border-top:1px solid rgba(255,255,255,.15);margin:26px 0 20px}
+.wapanel a.l{display:flex;justify-content:space-between;color:#fff;text-decoration:none;font-weight:600;padding:8px 0}.wapanel a.l:hover{color:#9fd0f2}
+.news{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media(max-width:1000px){.news{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.news{grid-template-columns:1fr;gap:34px}}
+.news article{display:flex;flex-direction:column}
+.news .th{display:block;aspect-ratio:4/3;background:var(--navy) center/cover;border-radius:18px;position:relative;overflow:hidden;margin-bottom:18px}
+.news .th.tile{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:20px;color:#fff;text-decoration:none}
+.news .th.tile small{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#9fd0f2}
+.news .th.tile b{font-size:21px;line-height:1.2;font-weight:700}
+.news .th.vid::after{content:"";position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3.6 2.5v5l4-2.5z' fill='%23164b7d'/%3E%3C/svg%3E") center/20px no-repeat}
+.news .meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;font-weight:500;color:var(--mute);margin-bottom:8px}
+.news .tag{color:var(--acc);font-weight:600}
+.news h3{margin:0 0 8px;font-size:17px;line-height:1.35}.news h3 a{text-decoration:none}.news h3 a:hover{color:var(--acc)}
+.news p{margin:0 0 16px;color:var(--mute);font-size:14.5px;line-height:1.6}
+.news .more{margin-top:auto;align-self:flex-start;font-size:13px}
+.ev{display:grid;gap:12px}
+.ev .it{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;padding:12px 16px 12px 12px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.ev summary{display:grid;grid-template-columns:64px minmax(0,1fr) 34px;gap:16px;align-items:center;padding:12px;cursor:pointer;list-style:none}
+.ev summary::-webkit-details-marker{display:none}
+.pl{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--navy);display:grid;place-items:center;color:var(--navy);transition:transform .2s}
+.ev details[open] .pl{transform:rotate(45deg);background:var(--navy);color:#fff}
+.pg{padding:2px 16px 16px 92px}@media(max-width:520px){.pg{padding-left:16px}}
+.pg ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--acc)}
+.pg li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:5px 0 5px 14px;font-size:15px}.pg li b{color:var(--head);font-weight:700}
+.pg small{display:block;margin-top:8px;color:var(--mute);font-size:13px}
+.ev .d{text-align:center;line-height:1.1;color:#fff;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;background:var(--navy);border-radius:10px;padding:8px 2px}
+.ev .d b{display:block;font-size:24px;letter-spacing:0}
+.ev .tag{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.ev h3{margin:2px 0 0;font-size:16px;line-height:1.3}.ev small{color:var(--mute);font-size:13px}
+.ev .hid{display:none}.ev.all .hid{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips button{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.empty{color:var(--mute);font-size:15px;margin:0}
+.secd{background:var(--soft)}
+.wodraw{display:block;width:100%;height:auto;margin-top:40px}
+
+</style>
+
+<section><div class="wrap pray">
+<div><span class="kick" id="pkick">Today in Leeds</span><h2>Prayer times</h2><p style="margin:10px 0 0"><a class="more" href="#prayer-times">Full timetable</a></p></div>
+<div class="ptl" id="ptl"></div>
+</div></section>
+
+<section class="hero"><div class="wrap">
+<div class="hpanel">
+<div class="tx">
+<span class="kick">The KSIMC of Leeds</span>
+<h1>Serving our community in Leeds since 1973</h1>
+<p class="hl" id="hhij"></p>
+<div class="hlinks"><a href="#live">Watch live on YouTube <span>→</span></a><a href="https://lnk.worldfed.org/wfplanner">WF Planner 2027 <span>→</span></a></div>
+<div class="row"><a class="btn w" href="#whats-on">What's on</a><a class="btn" href="#contact">Visit us</a></div>
+</div>
+<div class="im" role="img" aria-label="The Baab-ul-Ilm Centre, Shadwell Lane"></div>
+</div>
+</div></section>
+
+
+<section class="sec" style="padding-bottom:40px"><div class="wrap split">
+<div><span class="kick">About Baab-ul-Ilm</span>
+<h2>A centre built by the community</h2></div>
+<div>
+<p>In 1973 a handful of families who had come from East Africa formed the Khoja Shia Ithna-Asheri community of Leeds. In 2004 they opened the Baab-ul-Ilm Centre.</p>
+<p>Today it is home to daily prayers, weekly majalis, a Saturday Madressa and the occasions of the Islamic year. We are a member Jamaat of the Council of European Jamaats and The World Federation.</p>
+<a class="more" href="#about">About us</a>
+</div>
+</div></section>
+
+<section class="sec secd"><div class="wrap">
+<div class="shead"><span class="kick">How we can help</span><h2>Services</h2></div>
+<div class="pillars">
+<a class="photo" style="--img:url(sheikh.jpg)" href="https://wa.me/447813037441?text=Salaam%20Alaikum%2C%20I%27m%20messaging%20about%20Ask%20a%20Sheikh%20a%20Question%20on%20the%20Baab-ul-Ilm%20website.%20My%20question%20is%3A%20"><h3>Ask a Sheikh</h3><p>Send your question to Sayyid Muhammad Naqvi on WhatsApp.</p><span class="more">Ask now</span></a>
+<a class="photo" style="--img:url(madressa.jpg);--pos:12% center;--dpos:18% center" href="#about/madressa" data-go="#about/madressa"><h3>Madressa</h3><p>Saturday classes in term time, following the MCE curriculum.</p><span class="more">Find out more</span></a>
+<a href="#" data-office><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></i><h3>Contact the Jamaat office</h3><p>For example: hall bookings, nikah, funerals, membership, volunteering and more.</p><span class="more">Contact us</span></a>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap wo">
+<div>
+<div class="shead"><span class="kick">Programmes</span><h2>What's on</h2></div>
+<div class="chips" id="chips"></div><div class="ev" id="evhome"></div>
+<p style="margin:22px 0 0"><a class="more" href="#whats-on">All dates</a></p>
+<img class="wodraw" src="centre-drawing.png" alt="Drawing of the Baab-ul-Ilm Centre">
+</div>
+<aside class="wapanel">
+<span class="kick">WhatsApp community</span>
+<h3>Full programme details on your phone</h3>
+<p>Timings, speakers and announcements for every programme are posted in our WhatsApp community.</p>
+<a class="btn" href="#" data-wa>Join the community</a>
+</aside>
+</div></section>
+
+<section class="sec secd"><div class="wrap">
+<div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:34px"><div class="shead" style="margin:0"><span class="kick">News &amp; updates</span><h2>Latest from Baab-ul-Ilm</h2></div><a class="btn out" href="https://www.instagram.com/baabulilm_leeds/">View all on Instagram</a></div>
+<div class="news" id="news"></div>
+</div></section>
+</div>
+
+<!-- WHAT'S ON -->
+<div data-view="whats-on">
+<section class="sec"><div class="wrap">
+<h1>What's on</h1>
+<p style="color:var(--mute);max-width:44em">Our weekly programmes, alongside key Islamic dates from The World Federation 2027 Planner. Planner dates are shown for guidance only: programmes marking these occasions are often held on a different day, and not every occasion will have a programme at the Centre. Confirmed dates, timings and speakers are announced in our WhatsApp community.</p>
+<div class="grid" id="weekly"></div>
+<div class="row" style="margin:18px 0 34px"><a class="btn" href="#" data-wa>Join the WhatsApp community</a><a class="btn out" href="https://lnk.worldfed.org/wfplanner">Open the WF Planner</a></div>
+<div class="chips" id="chips2"></div>
+<div class="ev" id="ev" style="max-width:760px"></div>
+<p><button class="btn out" type="button" id="evmore" style="margin-top:14px">Show more dates</button></p>
+<p class="note">All dates subject to the sighting of the moon.</p>
+</div></section>
+</div>
+
+<!-- PRAYER TIMES -->
+<div data-view="prayer-times">
+<style>
+.pt{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:20px 0 34px}
+.pt div{border:1px solid var(--line);border-radius:14px;padding:16px 6px;text-align:center}
+.pt span{display:block;color:var(--mute);font-size:14px}.pt b{font-size:clamp(19px,2.4vw,25px);color:var(--head)}
+.pt .on{background:var(--navy);border-color:var(--navy)}.pt .on span,.pt .on b{color:#fff}
+@media(max-width:760px){.pt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+select{min-height:44px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;padding:0 12px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}th{background:var(--navy);color:#fff;font-weight:500}tr.td{background:#e4f0fa;color:var(--head);font-weight:700}
+</style>
+<section class="sec"><div class="wrap">
+<h1>Prayer times</h1><p id="pdate" style="color:var(--mute)"></p>
+<div class="pt" id="pt"></div>
+<div class="row" style="align-items:center;margin-bottom:12px"><h2 style="margin:0 auto 0 0">Monthly timetable</h2><select id="mon" aria-label="Month"></select></div>
+<div class="scroll" id="yr"></div>
+<p class="note">Times for Leeds from the Imam Ali Foundation, London (najaf.org), office of Ayatollah Sayyid Ali al-Sistani in Europe.</p>
+</div></section>
+</div>
+
+<!-- WATCH LIVE -->
+<div data-view="live">
+<style>
+.vids a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.vt{aspect-ratio:16/9;background:var(--navy);color:#fff;display:grid;place-items:center;padding:14px;text-align:center;font:600 18px/1.2 Montserrat,sans-serif}
+.vids span{display:block;padding:12px 14px;font-size:15px;color:var(--mute)}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:36px}
+.panel{display:flex;flex-direction:column;justify-content:space-between;gap:16px;aspect-ratio:16/9;border-radius:22px;padding:22px;color:#fff;text-decoration:none;background:linear-gradient(135deg,rgba(13,44,77,.85),rgba(22,75,125,.45)),url(centre-rear.jpg) center/cover}
+.panel b{font:600 22px Montserrat,sans-serif}.panel em{font-style:normal;align-self:flex-start;background:#e5383b;padding:2px 10px;border-radius:3px;font-size:13px;font-weight:600}
+</style>
+<section class="sec"><div class="wrap">
+<h1>Watch live</h1>
+<p style="color:var(--mute)">Programmes from the Centre stream on our YouTube channel, @baabulilmleeds. If we're not live, you'll see the latest broadcast.</p>
+<div class="panels">
+<a class="panel" href="https://www.youtube.com/@baabulilmleeds/live"><em>● LIVE</em><div><b>Main hall</b><div>Majalis, Du'a Kumayl, Jumu'ah</div></div></a>
+<a class="panel" href="https://www.youtube.com/@baabulilmleeds/videos"><em style="background:var(--acc);color:var(--deep)">ARCHIVE</em><div><b>Video archive</b><div>914 videos on YouTube</div></div></a>
+</div>
+<div class="lab">Recent uploads</div>
+<div class="grid vids" id="vids"></div>
+</div></section>
+</div>
+
+<!-- ABOUT -->
+<div data-view="about">
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}@media(max-width:820px){.two{grid-template-columns:1fr}}
+.tl div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.tl b{font:600 21px Montserrat,sans-serif;color:var(--head)}
+.av{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:600;color:var(--head);margin-bottom:10px}
+.mem{display:flex;flex-wrap:wrap;gap:14px}.mem a{display:flex;align-items:center;gap:14px;background:var(--navy);color:#fff;border-radius:18px;padding:14px 20px;text-decoration:none;flex:1 1 260px}.mem img{height:54px;width:auto}
+</style>
+<section class="sec"><div class="wrap two">
+<div><h1>Who we are</h1>
+<p style="font-size:18px;color:var(--mute)">In 1973 a handful of families who had migrated from East Africa came together to form the Khoja Shia Ithna-Asheri Muslim Community of Leeds.</p>
+<p>The Jamaat was formally constituted in 1979. Years of planning led, in 2004, to the opening of the Baab-ul-Ilm Centre — the "Gateway to Knowledge" — a multi-purpose centre for the community's religious, educational and social life.</p>
+<p>Our mission is to strengthen the religious, educational, social, spiritual and intellectual life of our community, especially our youth, and to encourage understanding of Islam through knowledge, reasoning and conviction.</p></div>
+<div class="tl"><div><b>1973</b><span>Leeds Jamaat formed by families from East Africa</span></div><div><b>1979</b><span>KSIMC of Leeds formally constituted</span></div><div><b>1984</b><span>Registered charity no. 514781</span></div><div><b>2004</b><span>Baab-ul-Ilm Centre opens on Shadwell Lane</span></div></div>
+</div></section>
+<section class="sec" style="background:var(--soft)" id="madressa"><div class="wrap">
+<h2>Madressa</h2>
+<p style="color:var(--mute);max-width:46em">Founded in the early 1980s, the Baab-ul-Ilm Madressa has taught children across the North of England for four decades. Classes run on Saturdays in term time using the Madrasah Centre of Excellence (MCE) curriculum.</p>
+<a class="btn" href="#madressa-enquiry">Join the waiting list</a>
+</div></section>
+<section class="sec"><div class="wrap">
+<style>
+.lead2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:34px}
+@media(max-width:1000px){.lead2{grid-template-columns:1fr}}
+.spot{display:flex;gap:18px;align-items:center;border-radius:20px;padding:22px;color:#fff;background:linear-gradient(120deg,var(--deep),var(--navy))}
+.spot.alt{background:linear-gradient(120deg,#164b7d,#3d8fc6)}
+.spot .mono{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font:600 26px Montserrat,sans-serif;background:rgba(255,255,255,.14);border:2px solid var(--acc)}
+.spot small{display:block;color:var(--acc);font-weight:600;letter-spacing:.03em;font-size:13px}
+.spot.alt small{color:#dff6ff}
+.spot b{display:block;font:600 22px/1.2 Montserrat,sans-serif;margin:2px 0}
+.spot span{color:#d9ddff;font-size:15px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.mbr{display:flex;align-items:center;gap:14px;border-radius:16px;padding:16px 18px;background:var(--soft)}
+.mbr .av{flex:none;width:50px;height:50px;margin:0;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--c)}
+.mbr b{display:block;color:var(--head);font-size:17px;line-height:1.2}
+.role{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--head)}
+.join{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:26px;padding:24px 26px;border-radius:18px;background:var(--soft)}
+.join p{margin:0;max-width:40em}
+</style>
+<h2 id="trustees">Our leadership</h2>
+<p style="color:var(--mute);max-width:44em">The Jamaat is run by an elected executive committee of volunteers, guided by our Resident Alim and Mukhi.</p>
+<div class="lead2">
+<div class="spot"><div class="mono">MN</div><div><small>RESIDENT ALIM</small><b>Sayyid Muhammad Naqvi</b><span>Religious guidance, majalis and Ask a Sheikh</span></div></div>
+<div class="spot"><div class="mono">SA</div><div><small>MUKHI</small><b>Br Shaukat Ali</b><span>Jamaat religious functions</span></div></div>
+<div class="spot alt"><div class="mono">AB</div><div><small>MADRESSA HEAD</small><b>Arifa Bhamani</b><span>Saturday Madressa for children</span></div></div>
+</div>
+<h3>Executive committee</h3>
+<div class="team" id="people"></div>
+<div class="join"><p><b>Want to help?</b> Volunteers keep every programme running — from niyaz and set-up to the Madressa and youth activities.</p><a class="btn" href="#" data-wa>Get involved on WhatsApp</a></div>
+<p class="note">Charity trustees as registered with the Charity Commission: Rasool Bhamani, Dr Salim Meghjee, Rashid Bhamani and Sameer Patel (charity no. 514781).</p>
+<h2 style="margin-top:40px">Proud member Jamaat of</h2>
+<div class="mem"><a href="https://www.coej.org"><img src="coej-logo.png" alt="Council of European Jamaats logo"><span>The Council of European Jamaats</span></a><a href="https://www.world-federation.org"><img src="wf-logo.png" alt="World Federation of KSIMC logo" style="height:40px"><span>The World Federation of KSIMC</span></a></div>
+</div></section>
+</div>
+
+<!-- DONATE -->
+<div data-view="donate">
+<section class="sec"><div class="wrap" style="max-width:760px">
+<h1>Donate</h1>
+<p style="color:var(--mute);font-size:18px">Your donations keep the Baab-ul-Ilm Centre open — prayers, majalis, the Madressa and support for families in need.</p>
+<div class="card" style="padding:28px">
+<h3>Give online</h3><p>Give securely online through our Give A Little page.</p>
+<p style="margin-top:18px"><a class="btn acc" href="#" data-give target="_blank" rel="noopener" style="min-width:220px">♥ Donate online</a></p>
+</div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>Gift Aid</h3><p>UK taxpayers can add 25% to their gift at no extra cost. Ask us for a declaration form.</p></div>
+<div class="card"><h3>In person</h3><p>Give to a committee member at the Centre after any programme and ask for a receipt.</p></div>
+</div>
+<p class="note">KSIMC of Leeds is a registered charity in England & Wales, no. 514781.</p>
+</div></section>
+</div>
+
+<!-- MEMBERSHIP -->
+<style>
+.mf{display:grid;gap:22px}
+.mf fieldset{border:1px solid var(--line);border-radius:6px;padding:20px 20px 22px;margin:0;display:grid;gap:14px}
+.mf legend{font:600 18px Montserrat,sans-serif;color:var(--head);padding:0 6px}
+.mf .two2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts label{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:10px 14px;min-height:46px;cursor:pointer}
+.opts input,.chk input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--navy)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--ink)}
+.kid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr) 44px;gap:10px;align-items:end}
+@media(max-width:560px){.kid{grid-template-columns:1fr 1fr}.kid label:first-child{grid-column:1/-1}}
+.kid button{height:46px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--mute);font-size:20px;cursor:pointer}
+select.f{width:100%}
+.err{color:#c62828;font-weight:600;margin:0}
+</style>
+<!-- BEREAVEMENT -->
+<div data-view="bereavement">
+<style>
+.rtype{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.rtype label{position:relative;display:grid;gap:4px;border:1.5px solid var(--line);border-radius:6px;padding:16px;cursor:pointer;font-weight:400;color:var(--mute)}
+.rtype label b{color:var(--head);font-size:17px}.rtype input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;left:0;top:0}
+.rtype label:has(input:checked){border-color:var(--navy);background:var(--soft)}
+.rtype label:has(input:focus-visible){outline:3px solid var(--sky)}
+.urgent{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;border-left:5px solid #c62828;background:var(--soft);border-radius:6px;padding:16px 18px}
+.urgent p{margin:0;flex:1 1 260px}
+fieldset[disabled]{display:none}
+</style>
+<section class="sec"><div class="wrap" style="max-width:820px">
+<h1>Funeral & marhum services</h1>
+<p style="color:var(--mute);font-size:18px">Inna lillahi wa inna ilayhi raji'un. Let us know how we can help — a majlis or Fatiha for a loved one, arranging a funeral, or questions about burial.</p>
+<div class="urgent"><p><b>A death has just happened?</b> Please call straight away as well as filling in the form.</p><a class="btn" href="tel:+447813037441">Call 07813 037441</a></div>
+<form id="bform" class="mf" novalidate style="margin-top:22px">
+<fieldset><legend>How can we help?</legend>
+<div class="rtype">
+<label><input type="radio" name="b_type" value="majlis" required><b>Majlis or Fatiha</b>Isal-e-thawab, names read out, niyaz or Qur'an for a marhum</label>
+<label><input type="radio" name="b_type" value="funeral"><b>Arrange a funeral</b>Ghusl, kafan, namaz-e-mayyit and burial</label>
+<label><input type="radio" name="b_type" value="burial"><b>Burial information</b>Questions about burial, costs or the process</label>
+</div></fieldset>
+
+<fieldset id="b_majlis" disabled><legend>Majlis or Fatiha</legend>
+<div class="two2">
+<label>Marhum/marhuma's full name<input id="mj_name" required></label>
+<label>Father's or husband's name<input id="mj_fname"></label>
+<label>Date of wafat (if known)<input id="mj_date" type="date"></label>
+<label>Your relationship to them<input id="mj_rel" placeholder="e.g. son, daughter, wife" required></label>
+</div>
+<div><div style="font-weight:600;color:var(--head);margin-bottom:8px">What would you like? (tick all that apply)</div>
+<div class="opts" id="mj_what">
+<label><input type="checkbox" value="Fatiha / name read out (isal-e-thawab)">Fatiha / name read out</label>
+<label><input type="checkbox" value="Full majlis">Full majlis</label>
+<label><input type="checkbox" value="Sponsor niyaz">Sponsor niyaz</label>
+<label><input type="checkbox" value="Qur'an recitation / khatm">Qur'an recitation / khatm</label>
+</div></div>
+<div><div style="font-weight:600;color:var(--head);margin-bottom:8px">Which programme would you prefer?</div>
+<div class="opts">
+<label><input type="radio" name="mj_when" value="Thursday night programme" required>Thursday night</label>
+<label><input type="radio" name="mj_when" value="A Kushali (wiladat) programme">Kushali (wiladat)</label>
+<label><input type="radio" name="mj_when" value="A Wafat / Shahadat programme">Wafat / Shahadat</label>
+<label><input type="radio" name="mj_when" value="A specific date">A specific date</label>
+<label><input type="radio" name="mj_when" value="Any suitable programme">Any suitable programme</label>
+</div></div>
+<div class="two2">
+<label>Preferred date (optional)<input id="mj_pref" type="date"></label>
+<label>Occasion (optional)<select class="f" id="mj_occ"><option value="">—</option><option>3rd day (Ziyarat)</option><option>7th day</option><option>40th day (Chehlum)</option><option>Barsi (yearly anniversary)</option><option>General isal-e-thawab</option></select></label>
+</div>
+</fieldset>
+
+<fieldset id="b_funeral" disabled><legend>Funeral details</legend>
+<div class="two2">
+<label>Full name of the deceased<input id="fn_name" required></label>
+<label>Father's or husband's name<input id="fn_fname"></label>
+<label>Gender<select class="f" id="fn_sex" required><option value="">Choose…</option><option>Male</option><option>Female</option></select></label>
+<label>Age<input id="fn_age" inputmode="numeric"></label>
+<label>Date of death<input id="fn_date" type="date" required></label>
+<label>Time of death (approx.)<input id="fn_time" type="time"></label>
+</div>
+<label>Where are they now?<select class="f" id="fn_where" required><option value="">Choose…</option><option>Hospital</option><option>At home</option><option>Hospice / care home</option><option>Coroner</option><option>Funeral director</option><option>Other</option></select></label>
+<label>Name of hospital or address<input id="fn_place"></label>
+<label>Has the doctor issued the Medical Certificate of Cause of Death (MCCD)?<select class="f" id="fn_mccd" required><option value="">Choose…</option><option>Yes</option><option>Not yet</option><option>Coroner involved</option><option>Not sure</option></select></label>
+<div><div style="font-weight:600;color:var(--head);margin-bottom:8px">What help do you need? (tick all that apply)</div>
+<div class="opts" id="fn_help">
+<label><input type="checkbox" value="Ghusl">Ghusl</label>
+<label><input type="checkbox" value="Kafan">Kafan</label>
+<label><input type="checkbox" value="Namaz-e-mayyit at the Centre">Namaz-e-mayyit</label>
+<label><input type="checkbox" value="Burial arrangements">Burial</label>
+<label><input type="checkbox" value="Paperwork / registration guidance">Paperwork guidance</label>
+<label><input type="checkbox" value="Majlis / Fatiha afterwards">Majlis afterwards</label>
+</div></div>
+<label>Burial preference (cemetery, or repatriation abroad)<input id="fn_burial" placeholder="e.g. local cemetery, or repatriation to…"></label>
+<label>Anything else we should know<textarea id="fn_more" rows="3"></textarea></label>
+</fieldset>
+
+<fieldset id="b_burial" disabled><legend>Burial information</legend>
+<label>What would you like to know?<textarea id="bu_q" rows="5" required placeholder="e.g. costs, which cemetery, pre-arranging a plot, repatriation"></textarea></label>
+</fieldset>
+
+<fieldset id="b_contact" disabled><legend>Your details</legend>
+<div class="two2">
+<label>Your name<input id="bc_name" autocomplete="name" required></label>
+<label>Phone<input id="bc_tel" type="tel" autocomplete="tel" required></label>
+<label>Relationship to the deceased<input id="bc_rel"></label>
+<label>Email (optional)<input id="bc_email" type="email" autocomplete="email"></label>
+</div></fieldset>
+
+<p class="err" id="berr" role="alert"></p>
+<p style="margin:0"><button class="btn acc" type="submit" style="min-width:240px">Submit</button></p>
+<p class="note" style="margin:0">Submitting opens WhatsApp with your details ready to send to the Jamaat.</p>
+</form>
+</div></section>
+</div>
+
+<!-- FORMS -->
+<div data-view="forms">
+<section class="sec"><div class="wrap">
+<h1>Forms & services</h1>
+<p style="color:var(--mute);max-width:44em">Request any form below and the office will reply by email. Write to <b>info@baabulilm.co.uk</b> or call 07813 037441.</p>
+<div class="grid" id="forms"></div>
+</div></section>
+</div>
+
+<!-- MADRESSA WAITING LIST -->
+<div data-view="madressa-enquiry">
+<section class="sec"><div class="wrap" style="max-width:760px">
+<span class="kick">Madressa</span>
+<h1>Madressa waiting list</h1>
+<p style="color:var(--mute);font-size:18px">Saturday Madressa classes run in term time and follow the Madrasah Centre of Excellence (MCE) curriculum.</p>
+<div class="card" style="margin:26px 0 28px;border-left:4px solid var(--acc)"><h3 style="margin-bottom:6px">Please note</h3><p>This form is to join the waiting list only. It is an expression of interest and does not guarantee a place. If a place becomes available, further checks and an assessment of your child's level will be carried out before they can start.</p></div>
+<form id="qform" class="mf" novalidate>
+<fieldset><legend>About your child</legend>
+<label>Child's full name<input id="q_name" required></label>
+<div class="two2">
+<label>Gender<select class="f" id="q_sex" required><option value="">Choose…</option><option>Boy</option><option>Girl</option></select></label>
+<label>Current school year<select class="f" id="q_year" required><option value="">Choose…</option><option>Nursery</option><option>Reception</option><option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option><option>Year 5</option><option>Year 6</option><option>Year 7</option><option>Year 8</option><option>Year 9</option><option>Year 10</option><option>Year 11</option><option>Year 12</option><option>Year 13</option></select></label>
+<label>Ethnicity<select class="f" id="q_eth" required><option value="">Choose…</option><option>Khoja</option><option>Other</option></select></label>
+<label>Special educational needs?<select class="f" id="q_sen" required><option value="">Choose…</option><option>No</option><option>Yes</option></select></label>
+</div>
+<label id="q_ethw" hidden>Please specify ethnicity<input id="q_ethd"></label>
+<label id="q_senw" hidden>Please tell us about their needs<textarea id="q_send" rows="2"></textarea></label>
+</fieldset>
+<fieldset><legend>Current level</legend>
+<label>Qur'an reading<select class="f" id="q_quran" required><option value="">Choose…</option><option>Not started yet</option><option>Learning the Arabic letters</option><option>Reading with help</option><option>Reading fluently</option><option>Reading fluently with tajwid</option></select></label>
+<label>Islamic knowledge (fiqh, aqaid, akhlaq, history)<select class="f" id="q_know" required><option value="">Choose…</option><option>None yet</option><option>Basic</option><option>Intermediate</option><option>Advanced</option></select></label>
+<label>Previous Madressa attended (if any)<input id="q_prev" placeholder="e.g. none, or name of Madressa and level"></label>
+</fieldset>
+<fieldset><legend>Commitment</legend>
+<label>Will your child be able to attend every Saturday in term time?<select class="f" id="q_commit" required><option value="">Choose…</option><option>Yes</option><option>Most Saturdays</option><option>Not sure</option></select></label>
+</fieldset>
+<fieldset><legend>Parent or guardian</legend>
+<div class="two2">
+<label>Your full name<input id="q_par" autocomplete="name" required></label>
+<label>Phone number<input id="q_tel" type="tel" autocomplete="tel" required></label>
+</div></fieldset>
+<p class="err" id="qerr" role="alert"></p>
+<p style="margin:0"><button class="btn acc" type="submit" style="min-width:240px">Join the waiting list</button></p>
+<p class="note" style="margin:0">This opens WhatsApp with your details ready to send to the Jamaat.</p>
+</form>
+</div></section>
+</div>
+
+<!-- CONTACT -->
+<div data-view="contact">
+<style>dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px 16px;margin:0}dt{color:var(--mute)}dd{margin:0;font-weight:500}.ph{border-radius:6px;width:100%;aspect-ratio:4/3;object-fit:cover}</style>
+<section class="sec"><div class="wrap two">
+<div><h1>Visit & contact</h1>
+<dl><dt>Address</dt><dd>Baab-ul-Ilm Centre<br>166 Shadwell Lane, Moortown<br>Leeds LS17 8AD</dd><dt>Phone</dt><dd><a href="tel:07813037441">07813 037441</a></dd><dt>Email</dt><dd><a href="mailto:info@baabulilm.co.uk">info@baabulilm.co.uk</a></dd><dt>Finding us</dt><dd>On Shadwell Lane, next door to the Lubavitch Centre</dd><dt>Group visits</dt><dd>Schools and faith groups welcome — call to arrange</dd></dl>
+<div class="row" style="margin-top:24px"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=166+Shadwell+Lane+Leeds+LS17+8AD">Get directions</a><a class="btn out" href="#forms">Forms & services</a></div></div>
+</div></section>
+</div>
+</main>
+
+<style>
+.stay{padding:64px 0}
+.stay .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border-radius:28px;overflow:hidden;background:var(--soft)}
+.stay .im{background:linear-gradient(0deg,rgba(13,44,77,.25),rgba(13,44,77,.25)),url(centre-rear.jpg) center/cover;min-height:300px}
+.stay .btn{background:#25d366;border-color:#25d366;color:#06331a}.stay .btn:hover{background:#1fb457;border-color:#1fb457}
+.stay .tx{padding:clamp(28px,5vw,56px)}
+.stay p{color:var(--mute)}
+.stay form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-top:20px}
+@media(max-width:860px){.stay .box{grid-template-columns:1fr}.stay .im{min-height:200px}.stay form{grid-template-columns:1fr}}
+.soc{display:flex;gap:12px;margin-top:22px}.soc a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff}.soc svg{width:26px;height:26px}.soc a:hover{box-shadow:0 0 0 2px var(--acc)}
+footer{background:var(--deep);color:#bccbdc;padding:60px 0 24px;font-size:15px}
+footer .fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px}
+@media(max-width:860px){footer .fg{grid-template-columns:1fr 1fr}}@media(max-width:520px){footer .fg{grid-template-columns:1fr}}
+footer h3{color:#fff;font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px}footer a{text-decoration:none}footer a:hover{color:#fff}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer .fl img{height:70px;width:auto;margin-bottom:14px}
+.ar{font-family:Amiri,serif;font-size:24px;color:#9fd0f2;direction:rtl;margin:0;text-align:left}
+.mems{display:flex;gap:18px;align-items:center;margin-top:18px}.mems img{height:34px;width:auto;opacity:.9}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:20px;font-size:13.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+<section class="stay"><div class="wrap"><div class="box">
+<div class="im" role="img" aria-label="The Baab-ul-Ilm Centre"></div>
+<div class="tx">
+<span class="kick">Stay connected</span>
+<h2>Join our WhatsApp community</h2>
+<p>Programme timetables, speakers and announcements, straight to your phone.</p>
+<form id="nlf" novalidate><input id="nln" placeholder="Full name" aria-label="Full name" autocomplete="name" required><input id="nle" type="tel" placeholder="Phone number" aria-label="Phone number" autocomplete="tel" required><button class="btn" type="submit">Join</button></form>
+<p id="nlm" style="margin:12px 0 0;font-weight:600;color:var(--navy)"></p>
+<div class="soc">
+<a href="https://www.youtube.com/@baabulilmleeds" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e5383b"/><path d="M10 9v6l5-3z" fill="#fff"/></svg></a>
+<a href="https://www.instagram.com/baabulilm_leeds/" aria-label="Instagram"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9a23b"/><stop offset=".5" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" fill="url(#ig)"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17" cy="7" r="1.1" fill="#fff"/></svg></a>
+<a href="https://www.facebook.com/baabulilm.leeds" aria-label="Facebook"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1877f2"/><path d="M13.2 20v-6h2l.4-2.4h-2.4v-1.5c0-.7.3-1.2 1.3-1.2h1.2V6.8a15 15 0 0 0-1.8-.1c-1.9 0-3.1 1.1-3.1 3.2v1.7H8.8V14h2v6z" fill="#fff"/></svg></a>
+<a href="#" data-wa aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z" fill="#25d366"/><path d="M9 7.5c-.3 0-.7.1-.9.5-.4.6-.7 1.4-.4 2.4.6 1.8 2.3 3.9 4.6 4.9 1.1.5 2 .4 2.6-.2.4-.4.5-.9.4-1.2l-1.7-.9c-.2-.1-.5 0-.6.2l-.5.6c-.9-.3-2-1.3-2.4-2.3l.5-.5c.2-.2.2-.5.1-.7l-.8-1.6c-.1-.2-.3-.3-.5-.3z" fill="#fff"/></svg></a>
+</div>
+</div>
+</div></div></section>
+<footer><div class="wrap">
+<div class="fg">
+<div class="fl"><img src="logo-white.png" alt="Baab-ul-Ilm"></div>
+<div><h3>Visit</h3><p>Baab-ul-Ilm Centre<br>166 Shadwell Lane<br>Leeds LS17 8AD</p><p><a href="tel:07813037441">07813 037441</a><br><a href="mailto:info@baabulilm.co.uk">info@baabulilm.co.uk</a></p></div>
+<div><h3>Programmes</h3><ul><li><a href="#prayer-times">Prayer times</a></li><li><a href="#whats-on">What's on</a></li><li><a href="#live">Watch live</a></li><li><a href="https://lnk.worldfed.org/wfplanner">WF Planner 2027</a></li></ul></div>
+<div><h3>Jamaat</h3><ul><li><a href="#about">About us</a></li><li><a href="#forms">Forms</a></li><li><a href="#donate">Donate</a></li></ul>
+<div class="mems"><a href="https://www.coej.org"><img src="coej-logo.png" alt="Council of European Jamaats"></a><a href="https://www.world-federation.org"><img src="wf-logo.png" alt="The World Federation of KSIMC" style="height:26px"></a></div></div>
+</div>
+<div class="copy"><span>© 2026 The KSIMC of Leeds. Registered charity in England &amp; Wales no. 514781</span><span>Member of CoEJ and The World Federation of KSIMC</span></div>
+</div></footer>
+
+<style>
+#wad,.wd{border:0;border-radius:24px;padding:0;width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 32px);box-shadow:0 30px 70px rgba(13,44,77,.35)}
+#wad::backdrop,.wd::backdrop{background:rgba(13,44,77,.55)}
+#wad form,.wd form{padding:30px 28px 26px;display:grid;gap:16px}
+#wad h2,.wd h2{font-size:24px;margin:0}#wad p,.wd p{margin:0;color:var(--mute);font-size:15px}#wad p.err,.wd p.err{color:#c62828;font-weight:600}#wad p.err:empty,.wd p.err:empty{display:none}
+#wad .x,.wd .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border:0;border-radius:50%;background:var(--soft);color:var(--head);font-size:22px;cursor:pointer}
+#wad select,.wd select{width:100%;min-height:48px;border-radius:8px;border:1px solid #d3dae4;background:#fff;color:var(--ink);font:inherit;font-size:16px;padding:0 12px}
+#wad .btn,.wd .btn{background:#25d366;border-color:#25d366;color:#06331a;width:100%}#wad .btn:hover,.wd .btn:hover{background:#1fb457;border-color:#1fb457}
+</style>
+<dialog id="ofd" class="wd" aria-labelledby="ofdt">
+<form id="off" novalidate>
+<button class="x" type="button" data-close aria-label="Close">×</button>
+<span class="kick" style="margin:0">Jamaat office</span>
+<h2 id="ofdt">Contact the Jamaat office</h2>
+<p>Use this for nikah, funeral, membership or volunteering enquiries, or anything else. This opens WhatsApp with your message ready to send.</p>
+<label>Full name<input id="of_name" autocomplete="name" required></label>
+<label>Phone number<input id="of_tel" type="tel" autocomplete="tel" required></label>
+<label>What is it about?<select id="of_type" required><option value="">Choose…</option><option>Nikah</option><option>Funeral or marhum</option><option>Membership</option><option>Volunteering</option><option>Hall or facility booking</option><option>General enquiry</option></select></label>
+<label>Your message<textarea id="of_msg" rows="4" required></textarea></label>
+<p class="err" id="oferr" role="alert"></p>
+<button class="btn" type="submit">Send on WhatsApp</button>
+</form>
+</dialog>
+<dialog id="wad" aria-labelledby="wadt">
+<form id="waf" novalidate>
+<button class="x" type="button" id="wadx" aria-label="Close">×</button>
+<span class="kick" style="margin:0">WhatsApp community</span>
+<h2 id="wadt">Request to join</h2>
+<p>To keep the community free of spam, please tell us a little about yourself. This opens WhatsApp with your request ready to send to the Jamaat.</p>
+<label>Full name<input id="wa_name" autocomplete="name" required></label>
+<label>Phone number<input id="wa_tel" type="tel" autocomplete="tel" required></label>
+<label>City or town where you live<input id="wa_city" autocomplete="address-level2" required></label>
+<label>Reason for joining<select id="wa_why" required><option value="">Choose…</option><option>To keep up with programme timetables</option><option>I plan to attend the Centre regularly</option><option>Other</option></select></label>
+<label id="wa_otw" hidden>Please tell us your reason<input id="wa_oth"></label>
+<p class="err" id="waerr" role="alert"></p>
+<button class="btn" type="submit">Send request on WhatsApp</button>
+</form>
+</dialog>
+<script src="najaf-leeds.js"></script>
+<script>
+{
+// ===== Settings to fill in =====
+const WA_LINK='https://chat.whatsapp.com/CEnwbBrUrYD8xKkjDKVP1b';      // WhatsApp community invite link
+const DONATE_URL='https://givealittle.co/campaigns/66aec8e3-f413-4e62-aac0-0ed92408ac64';   // online donation page (your existing provider)
+const HIJRI_ADJ=-2;
+const MEMBER_WA='447813037441'; // WhatsApp number for forms    // days vs Umm al-Qura to match UK moon sighting
+
+const $=id=>document.getElementById(id);
+const now=new Date(),lon=new Date(now.toLocaleString('en-US',{timeZone:'Europe/London'}));
+const chev='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+
+// menu (Hujjat-style groups)
+const MENU=[['Home','#home'],
+ ['About',[['Who we are','#about'],['Visit us','#contact'],['Contact','#contact']]],
+ ['Programmes',[["What's on",'#whats-on'],['Prayer times','#prayer-times'],['Watch live','#live'],['Video archive','https://www.youtube.com/@baabulilmleeds/videos'],['WF Planner 2027','https://lnk.worldfed.org/wfplanner']]],
+ ['Services',[['Ask a Sheikh a question','https://wa.me/447813037441?text=Salaam%20Alaikum%2C%20I%27m%20messaging%20about%20Ask%20a%20Sheikh%20a%20Question%20on%20the%20Baab-ul-Ilm%20website.%20My%20question%20is%3A%20'],['Madressa','#about/madressa'],['Contact the Jamaat office','office']]],
+ ['Payments',[['Donate','#donate']]],
+ ['Jamaat',[['Our leadership','#about/trustees'],['Forms','#forms'],['Council of European Jamaats','https://www.coej.org'],['The World Federation','https://www.world-federation.org']]]];
+$('navul').innerHTML=MENU.map(([t,l],i)=>typeof l==='string'?`<li><a class="top" href="${l}">${t}</a></li>`:
+ `<li><button class="top" type="button" aria-expanded="false" data-i="${i}">${t} ${chev}</button><ul class="drop">${l.map(([a,h])=>(h==='office'?`<li><a href="#" data-office>${a}</a></li>`:`<li><a href="${h.startsWith('#')?h.split('/')[0]:h}" data-go="${h}">${a}</a></li>`)).join('')}</ul></li>`).join('');
+const nav=$('nav'),mb=$('menu');
+mb.onclick=()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+nav.querySelectorAll('button.top').forEach(b=>b.onclick=()=>{const li=b.parentElement,o=li.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+
+// routing
+const views=[...document.querySelectorAll('[data-view]')].map(v=>v.dataset.view);
+function route(){const [v0,anchor]=location.hash.slice(1).split('/');const v=views.includes(v0)?v0:'home';
+ document.querySelectorAll('[data-view]').forEach(e=>e.classList.toggle('on',e.dataset.view===v));
+ nav.querySelectorAll('.top').forEach(a=>a.removeAttribute('aria-current'));
+ const hit=MENU.findIndex(([t,l])=>typeof l==='string'?l==='#'+v:l.some(x=>x[1].split('/')[0]==='#'+v));
+ if(hit>=0)nav.querySelectorAll('#navul>li')[hit].querySelector('.top').setAttribute('aria-current','page');
+ nav.classList.remove('open');mb.setAttribute('aria-expanded',false);nav.querySelectorAll('li.open').forEach(l=>l.classList.remove('open'));
+ const el=anchor&&document.getElementById(anchor);el?el.scrollIntoView():window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(a&&a.dataset.go.startsWith('#')){e.preventDefault();location.hash=a.dataset.go.slice(1);route()}});
+addEventListener('hashchange',route);
+
+// dates
+const greg=lon.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+let hij='';try{hij=new Intl.DateTimeFormat('en-GB-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/London'}).format(new Date(now.getTime()+HIJRI_ADJ*864e5)).replace(/\s*AH$/,'')}catch(e){}
+$('gd').textContent=lon.toLocaleDateString('en-GB',{weekday:'long'})+' '+greg;$('hd').textContent=hij;
+$('pdate').textContent=greg+(hij?' · '+hij+' AH':'');$('hhij').textContent=hij?hij+' AH':'';
+
+// prayer times (Najaf.org Leeds timetable, published with 2026 clock changes)
+const NAMES=['Imsaak','Fajr','Sunrise','Dhuhr','Sunset','Maghrib','Midnight'];
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const T=window.NAJAF_LEEDS||[];
+const isBST=d=>new Date(d.toLocaleString('en-US',{timeZone:'Europe/London'}))-new Date(d.toLocaleString('en-US',{timeZone:'UTC'}))>0;
+const tblBST=(m,d)=>(m>2||(m===2&&d>=29))&&(m<9||(m===9&&d<=24));
+function day(y,m,d){const row=(T[m]||'').split(' ').slice(d*7-7,d*7);if(row.length<7)return null;
+ const adj=(isBST(new Date(Date.UTC(y,m,d,12)))?60:0)-(tblBST(m,d)?60:0);
+ return row.map(s=>{let v=+s.slice(0,2)*60+ +s.slice(2)+adj;v=(v+1440)%1440;return String(v/60|0).padStart(2,'0')+':'+String(v%60).padStart(2,'0')})}
+const td=day(lon.getFullYear(),lon.getMonth(),lon.getDate());
+if(td){const cur=lon.getHours()*60+lon.getMinutes(),mins=t=>+t.slice(0,2)*60+ +t.slice(3);
+ let nx=[1,3,5].find(i=>mins(td[i])>cur);if(nx===undefined)nx=-1;
+ const tile=(i,t)=>`<div class="${i===nx?'on':''}"><span>${NAMES[i]}</span><b>${t}</b></div>`;
+ $('pt').innerHTML=td.map((t,i)=>tile(i,t)).join('');
+ $('ptl').innerHTML=[1,2,3,5,6].map(i=>tile(i,td[i])).join('');
+ $('pkick').textContent='Today · '+lon.toLocaleDateString('en-GB',{day:'numeric',month:'long'});
+}
+$('mon').innerHTML=MN.map((n,i)=>`<option value="${i}"${i===lon.getMonth()?' selected':''}>${n}</option>`).join('');
+function month(){const m=+$('mon').value,y=lon.getFullYear(),n=new Date(y,m+1,0).getDate();let r='';
+ for(let d=1;d<=n;d++){const t=day(y,m,d);if(t)r+=`<tr class="${m===lon.getMonth()&&d===lon.getDate()?'td':''}"><td>${d}</td>${t.map(x=>`<td>${x}</td>`).join('')}</tr>`}
+ $('yr').innerHTML=`<table><thead><tr><th>${MN[m].slice(0,3)}</th>${NAMES.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r}</tbody></table>`}
+$('mon').onchange=month;month();
+
+
+
+// top strip: today's remaining prayers, then tomorrow's (as Hujjat)
+if(td){const cur=lon.getHours()*60+lon.getMinutes(),mins=t=>+t.slice(0,2)*60+ +t.slice(3);
+ const tm=new Date(lon.getTime()+864e5),t2=day(tm.getFullYear(),tm.getMonth(),tm.getDate())||td;
+ const items=[];[[1,'Fajr'],[2,'Sunrise'],[3,'Dhuhr'],[5,'Maghrib']].forEach(([i,n])=>{if(mins(td[i])>cur)items.push([n,td[i]])});
+ [[1,'Fajr'],[2,'Sunrise'],[3,'Dhuhr'],[5,'Maghrib']].forEach(([i,n])=>items.push(['Tmrw '+n,t2[i]]));
+ $('strip').innerHTML=items.slice(0,4).map((x,k)=>`<div class="${k===0?'on':''}"><span>${k===0?'Next: ':''}${x[0]}</span>${x[1]}</div>`).join('')}
+
+// weekly programmes + upcoming dates
+const weekly=[[4,'Weekly','Thursday night programme',"Du'a Kumayl after Maghrib & Isha prayers, followed by a majlis and niyaz."],
+ [5,'Weekly',"Jumu'ah programme","Khutbah and Salat al-Jumu'ah at Dhuhr time, plus the Friday evening programme."],
+ [6,'Madressa','Saturday Madressa','Islamic education for children using the MCE curriculum (term time).']];
+$('weekly').innerHTML=weekly.map(w=>`<div class="card"><div class="kick">Every ${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][w[0]]}</div><h3>${w[2]}</h3><p>${w[3]}</p></div>`).join('');
+const ev=[["2026-12-14", "3 Rajab", "Shahadat of Imam Ali al-Hadi (as)"], ["2026-12-18", "7 Rajab", "Imam Musa al-Kazim (as) Day", "Celebration"], ["2026-12-21", "10 Rajab", "Wiladat of Imam Muhammad al-Taqi al-Jawad (as)"], ["2026-12-24", "13 Rajab", "Wiladat of Imam Ali (as)"], ["2026-12-26", "15 Rajab", "Wafat of Sayyida Zaynab (as)"], ["2027-01-05", "25 Rajab", "Shahadat of Imam Musa al-Kazim (as)"], ["2027-01-06", "26 Rajab", "Wafat of Abu Talib (as)"], ["2027-01-07", "27 Rajab", "Eid al-Mab'ath"], ["2027-01-12", "3 Sha'ban", "Wiladat of Imam al-Husayn (as)"], ["2027-01-13", "4 Sha'ban", "Wiladat of Hazrat Abbas (as)"], ["2027-01-14", "5 Sha'ban", "Wiladat of Imam Zayn al-Abidin (as)"], ["2027-01-20", "11 Sha'ban", "Wiladat of Ali al-Akbar (as)"], ["2027-01-24", "15 Sha'ban", "Wiladat of Imam al-Mahdi (atfs)"], ["2027-02-08", "1 Ramadhan", "Holy month of Ramadhan begins"], ["2027-02-17", "10 Ramadhan", "Wafat of Sayyida Khadija (as)"], ["2027-02-22", "15 Ramadhan", "Wiladat of Imam al-Hasan (as)"], ["2027-02-26", "19 Ramadhan", "Laylat al-Jurh — Imam Ali (as) struck"], ["2027-02-28", "21 Ramadhan", "Shahadat of Imam Ali (as)"], ["2027-03-02", "23 Ramadhan", "Laylat al-Qadr"], ["2027-03-05", "26 Ramadhan", "Quds Day"], ["2027-03-10", "1 Shawwal", "Eid al-Fitr"], ["2027-03-17", "8 Shawwal", "Demolition of al-Baqi (Yawm al-Baqi)", "Majlis"], ["2027-04-03", "25 Shawwal", "Shahadat of Imam Ja'far al-Sadiq (as)"], ["2027-04-08", "1 Dhul Qa'da", "Wiladat of Sayyida Fatima al-Ma'suma (as)"], ["2027-04-18", "11 Dhul Qa'da", "Wiladat of Imam Ali al-Ridha (as)"], ["2027-05-06", "29 Dhul Qa'da", "Shahadat of Imam Muhammad al-Jawad (as)"], ["2027-05-08", "1 Dhul Hijja", "Marriage of Imam Ali (as) & Sayyida Fatima (as)", "Celebration"], ["2027-05-14", "7 Dhul Hijja", "Shahadat of Imam Muhammad al-Baqir (as)"], ["2027-05-16", "9 Dhul Hijja", "Day of Arafa & Shahadat of Muslim ibn Aqil (as)"], ["2027-05-17", "10 Dhul Hijja", "Eid al-Adha"], ["2027-05-22", "15 Dhul Hijja", "Wiladat of Imam Ali al-Hadi (as) (by one narration)", "Celebration"], ["2027-05-25", "18 Dhul Hijja", "Eid al-Ghadir"], ["2027-05-31", "24 Dhul Hijja", "Eid al-Mubahila"], ["2027-06-06", "1 Muharram 1449", "Muharram begins"], ["2027-06-07", "2 Muharram", "Imam al-Husayn (as) arrives in Karbala", "Majlis"], ["2027-06-15", "10 Muharram", "Day of Ashura"], ["2027-06-30", "25 Muharram", "Shahadat of Imam Zayn al-Abidin (as)"], ["2027-07-10", "5 Safar", "Shahadat of Sayyida Ruqayya (Sakina) (as)", "Majlis"], ["2027-07-12", "7 Safar", "Shahadat of Imam al-Hasan (as)"], ["2027-07-25", "20 Safar", "Arba'een"], ["2027-08-02", "28 Safar", "Shahadat of the Holy Prophet (saww)"], ["2027-08-03", "29 Safar", "Shahadat of Imam Ali al-Ridha (as)"], ["2027-08-08", "4 Rabi al-Awwal", "Shahadat of Sayyida Fatima al-Ma'suma (as) (by one narration)", "Majlis"], ["2027-08-12", "8 Rabi al-Awwal", "Shahadat of Imam al-Hasan al-Askari (as)"], ["2027-08-13", "9 Rabi al-Awwal", "Eid al-Zahra"], ["2027-08-21", "17 Rabi al-Awwal", "Milad al-Nabi (saww) & Wiladat of Imam Ja'far al-Sadiq (as)"], ["2027-09-12", "10 Rabi al-Akhir", "Wiladat of Imam al-Hasan al-Askari (as)"], ["2027-10-07", "5 Jumada al-Ula", "Wiladat of Sayyida Zaynab (as)"], ["2027-10-15", "13 Jumada al-Ula", "Shahadat of Sayyida Fatima al-Zahra (as) — 1st narration"], ["2027-11-03", "3 Jumada al-Akhira", "Shahadat of Sayyida Fatima al-Zahra (as) — 2nd narration"], ["2027-11-13", "13 Jumada al-Akhira", "Wafat of Sayyida Umm al-Banin (as)", "Majlis"], ["2027-11-20", "20 Jumada al-Akhira", "Wiladat of Sayyida Fatima al-Zahra (as)"], ["2027-12-01", "1 Rajab", "Wiladat of Imam Muhammad al-Baqir (as)"], ["2027-12-03", "3 Rajab", "Shahadat of Imam Ali al-Hadi (as)"], ["2027-12-07", "7 Rajab", "Imam Musa al-Kazim (as) Day", "Celebration"], ["2027-12-10", "10 Rajab", "Wiladat of Imam Muhammad al-Taqi al-Jawad (as)"], ["2027-12-13", "13 Rajab", "Wiladat of Imam Ali (as)"], ["2027-12-15", "15 Rajab", "Wafat of Sayyida Zaynab (as)", "Majlis"], ["2027-12-25", "25 Rajab", "Shahadat of Imam Musa al-Kazim (as)"], ["2027-12-26", "26 Rajab", "Wafat of Abu Talib (as)", "Majlis"], ["2027-12-27", "27 Rajab", "Eid al-Mab'ath"]];
+const t0=new Date(lon.getFullYear(),lon.getMonth(),lon.getDate());
+const cat=n=>/Eid|Wiladat|Milad|Mab'ath/.test(n)?'Celebration':/Shahadat|Wafat|Ashura|Arba|Jurh/.test(n)?'Majlis':'Special night';
+let all=ev.filter(e=>new Date(e[0]+'T00:00')>=t0).map(e=>({d:new Date(e[0]+'T12:00'),t:e[2],s:e[1]+' · WF Planner',c:e[3]||cat(e[2])}));
+const wEnd=new Date(2027,11,31);for(let k=0;;k++){const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+k);if(d>wEnd)break;weekly.forEach(w=>{if(d.getDay()===w[0])all.push({d:new Date(d.getFullYear(),d.getMonth(),d.getDate(),12),t:w[2],s:'',c:w[1],far:k>=14})})}
+all.sort((a,b)=>a.d-b.d);
+const CATS=['All','Weekly','Madressa','Celebration','Majlis','Special night'];
+const hm=m=>String((m/60|0)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const PROG={Weekly:[[0,'Maghrib & Isha prayers'],[30,"Du'a Kumayl"],[60,'Majlis'],[105,'Niyaz']],
+ Celebration:[[0,'Maghrib & Isha prayers'],[30,"Qur'an recitation"],[45,'Mehfil & qasida'],[75,'Talk'],[120,'Dinner']],
+ Majlis:[[0,'Maghrib & Isha prayers'],[30,'Ziyarat'],[45,'Majlis'],[90,'Matam & nauha'],[110,'Niyaz']],
+ 'Special night':[[0,'Maghrib & Isha prayers'],[30,"A'mal & du'as"],[75,'Short talk'],[100,'Niyaz']]};
+function prog(e){const t=day(e.d.getFullYear(),e.d.getMonth(),e.d.getDate());if(!t)return[];const mn=x=>+x.slice(0,2)*60+ +x.slice(3),mg=mn(t[5]),dh=mn(t[3]);
+ if(e.c==='Madressa')return[['10:00','Registration'],['10:15','Classes'],[hm(dh),'Dhuhr prayers'],[hm(dh+20),'Home time']];
+ if(/Jumu/.test(e.t))return[[hm(dh),'Khutbah'],[hm(dh+25),"Salat al-Jumu'ah"],[hm(mg),'Maghrib & Isha prayers'],[hm(mg+30),'Ziyarat & short talk']];
+ return(PROG[e.c]||PROG['Special night']).map(([o,n])=>[hm(mg+o),n])}
+const plus='<span class="pl" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.8"/></svg></span>';
+const item=(e,cls)=>`<div class="it ${cls}"><div class="d"><b>${e.d.getDate()}</b>${e.d.toLocaleDateString('en-GB',{month:'short'})}</div><div><span class="tag">${e.c}</span><h3>${e.t}</h3><small>${[e.d.toLocaleDateString('en-GB',{weekday:'long'}),e.s].filter(Boolean).join(' · ')}</small></div></div>`;
+function draw(listId,chipId,max,c){const L=all.filter(e=>c==='All'?!e.far:e.c===c);
+ $(listId).innerHTML=L.map((e,i)=>item(e,i>=max?'hid':'')).join('')||'<p class="empty">Nothing in this category yet.</p>';
+ $(chipId).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===c));return L.length}
+function chips(id,list,max,cb){$(id).innerHTML=CATS.map(c=>`<button type="button" aria-pressed="false">${c}</button>`).join('');
+ $(id).onclick=e=>{const b=e.target.closest('button');if(b)cb(draw(list,id,max,b.textContent))};cb(draw(list,id,max,'All'))}
+chips('chips','evhome',5,()=>{});
+chips('chips2','ev',12,n=>{$('evmore').hidden=n<=12;$('ev').classList.remove('all');$('evmore').textContent='Show more dates'});
+$('evmore').onclick=()=>{const o=$('ev').classList.toggle('all');$('evmore').textContent=o?'Show fewer dates':'Show more dates'};
+
+// news (real items only)
+const news=[['Announcement','12 Dec 2026','Rajab 1448 has begun','1st Rajab 1448 was Saturday 12 December 2026 in the UK, as announced by the Imam Ali Foundation and CoEJ.','Rajab 1448','#whats-on'],
+ ['CoEJ','Dec 2026',"QARI Qur'an Competition 2027","CoEJ QARI and The World Federation's Risalah Training Institute are holding a two-day online Qur'an competition on 30–31 January 2027.",'QARI 2027','https://www.coej.org/form/quran-competition-2027'],
+ ['Resources','2027','The World Federation Planner 2027','The 2027 / 1448–49 planner with all key Islamic dates is now available. Our What\'s on page uses it.','WF Planner','https://lnk.worldfed.org/wfplanner'],
+ ['Video','Muharram 1448','Watch: Muharram 1448 with Sheikh Wael El Zain',"Catch up on this year's Muharram majalis from the Centre on our YouTube channel.",'Muharram 1448','https://www.youtube.com/watch?v=ymoJ9mCj2PY']];
+const CAL='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>';
+const IGI='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>';
+const ARR='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+const ord=d=>{const m=/^(\d+) (\w+) (\d{4})$/.exec(d);if(!m)return d;const n=+m[1],s=n%10==1&&n!=11?'st':n%10==2&&n!=12?'nd':n%10==3&&n!=13?'rd':'th';return n+s+' '+({Jan:'January',Feb:'February',Mar:'March',Apr:'April',Jun:'June',Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'}[m[2]]||m[2])+' '+m[3]};
+const newsCard=n=>`<article><a class="th${n.vid?' vid':''}${n.img?'':' tile'}" href="${n.link}" style="${n.img?`background-image:url('${n.img}');background-position:${n.pos||'center'}`:`background:${n.bg}`}" aria-label="${n.title}">${n.img?'':`<small>${n.kick||''}</small><b>${n.label}</b>`}</a><div class="meta"><time>${ord(n.date)}</time><span class="tag">${n.tag}</span></div><h3><a href="${n.link}">${n.title}</a></h3><p>${n.text}</p><a class="more" href="${n.link}">Read more</a></article>`;
+const IG='https://www.instagram.com/baabulilm_leeds/';
+$('news').innerHTML=[
+ {tag:'Video',date:'20 Nov 2026',title:'Strong Foundations',text:'A new talk recorded at Baab-ul-Ilm with Simply Deen Inspired.',link:'https://www.instagram.com/reel/Df-_6LXglFh/',vid:1,kick:'Simply Deen Inspired × Baab-ul-Ilm',label:'Strong Foundations',bg:'linear-gradient(155deg,#164b7d,#0d2c4d)'},
+ {tag:'Announcement',date:'16 Nov 2026',title:'Indeed, we belong to Allah, and to Him we shall return',text:'The Council of European Jamaats mourns Grand Ayatollah Shaykh Hussain Wahid al-Khorasani (1921–2026).',link:'https://www.instagram.com/p/Df1W09iMSkQ/',kick:'Inna lillahi wa inna ilayhi raji‘un',label:'Shaykh Wahid al-Khorasani',bg:'linear-gradient(155deg,#2b3440,#11161d)'},
+ {tag:'Video',date:'16 Nov 2026',title:'Who Was Worse Than Shimr? Sheikh Abbas Qummi on the Oppression of Fatima al-Zahra (a.s)',text:'A short clip from Sayyid Muhammad Naqvi, our Resident Alim.',link:'https://www.instagram.com/reel/DfzWCPptFSl/',vid:1,kick:'Sayyid Muhammad Naqvi',label:'Who Was Worse Than Shimr?',bg:'linear-gradient(155deg,#0d2c4d,#123a63)'},
+ {tag:'Community',date:'19 Oct 2026',title:'🏆 Celebrating Anaya Zara Kanji – A Proud Moment for Leeds Jamaat!',text:'Best Upcoming Young Sportsperson (Under 18) at the WF50 Sports Awards.',link:'https://www.instagram.com/p/Der-RjCNtL0/',kick:'WF50 Sports Awards',label:'Anaya Zara Kanji',bg:'linear-gradient(155deg,#3d8fc6,#164b7d)'}].map(newsCard).join('');
+// Instagram posts (insta/news.json made by update_news.py) replace the fallback news when present
+fetch('insta/news.json').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.posts||!j.posts.length)return;
+ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ $('news').innerHTML=j.posts.map(p=>newsCard({img:p.image?'insta/'+esc(p.image):'',tag:esc(p.type||'Instagram'),date:esc(p.date),title:esc(p.title),text:esc(p.text||''),link:/^https:\/\/www\.instagram\.com\//.test(p.link||'')?esc(p.link):IG,vid:p.type==='Video'})).join('')}).catch(()=>{});
+
+// videos
+const vids=[['ymoJ9mCj2PY','Muharram 1448','Sunni–Shia Unity: Excess & Neglect | Sheikh Wael El Zain'],['DfTx6Pkry6c','13 Rajab','Imam Ali (as): The man of merits | Sayed Mohammad Naqvi'],['iV4x2BUNYJc','Wafat Sayyida Fatima (sa)','Part 2 | Dr Imran Panjwani'],['_KxbtKR0bvA','Laylatul Qadr',"The Qur'an and Imam Ali (as) | Part 3"]];
+$('vids').innerHTML=vids.map(v=>`<a href="https://www.youtube.com/watch?v=${v[0]}"><div class="vt">${v[1]}</div><span>${v[2]}</span></a>`).join('');
+
+// trustees
+const TEAM=[['Rasool Bhamani','President','#164b7d'],['Dr Salim Meghjee','Trustee','#164b7d'],['Rashid Bhamani','Treasurer','#164b7d'],['Sameer Patel','Secretary','#164b7d'],['Akeel Bhamani','Committee member','#3d8fc6'],['Ammaar Rahim','Committee member','#3d8fc6']];
+$('people').innerHTML=TEAM.map(p=>`<div class="mbr" style="--c:${p[2]}"><div class="av">${p[0].replace('Dr ','').split(' ').map(x=>x[0]).join('')}</div><div><b>${p[0]}</b><span class="role">${p[1]}</span></div></div>`).join('');
+
+// forms
+$('forms').innerHTML=[['Education','Madressa waiting list','Register your interest in a Saturday Madressa place for your child.','#madressa-enquiry','Join waiting list'],
+ ['Bereavement','Funeral & marhum services','Request a majlis or Fatiha for a marhum, arrange ghusl, kafan, namaz-e-mayyit and burial, or ask about burial.','#bereavement','Open form'],
+ ['Enquiries','Contact the Jamaat office','For example: hall and facility bookings, nikah, membership, volunteering and more.','office','Contact us']]
+ .map(f=>`<div class="card"><div class="kick">${f[0]}</div><h3>${f[1]}</h3><p>${f[2]}</p><p style="margin-top:14px"><a class="btn out" href="${f[3]==='office'?'#':f[3]}"${f[3]==='office'?' data-office':''}>${f[4]}</a></p></div>`).join('');
+
+// quick-donate icons remember the chosen category
+
+
+// newsletter (no list connected yet)
+$('nlf').onsubmit=e=>{e.preventDefault();const n=$('nln').value.trim(),t=$('nle').value.trim();if(!n||!t){$('nlm').textContent='Please enter your name and phone number.';(n?$('nle'):$('nln')).focus();return}
+ $('nlm').textContent='';$('wa_name').value=n;$('wa_tel').value=t;$('waerr').textContent='';$('wad').showModal();setTimeout(()=>$('wa_city').focus(),50)};
+
+// links waiting to be filled in
+const wire=(sel,url,msg)=>document.querySelectorAll(sel).forEach(a=>{if(url)a.href=url;else a.onclick=e=>{e.preventDefault();a.textContent=msg}});
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href='#';a.onclick=e=>{e.preventDefault();$('waerr').textContent='';const d=$('wad');d.showModal?d.showModal():d.setAttribute('open','');setTimeout(()=>$('wa_name').focus(),50)}});
+$('wadx').onclick=()=>$('wad').close();
+$('wad').addEventListener('click',e=>{if(e.target.id==='wad')$('wad').close()});
+$('wa_why').onchange=()=>{const o=$('wa_why').value==='Other';$('wa_otw').hidden=!o;$('wa_oth').required=o};
+$('waf').onsubmit=e=>{e.preventDefault();const f=e.target;
+ if(!f.checkValidity()){const bad=f.querySelector('input:invalid,select:invalid');$('waerr').textContent='Please complete: '+bad.closest('label').firstChild.textContent.trim();bad.focus();return}
+ const v=id=>$(id).value.trim(),why=v('wa_why')==='Other'?'Other: '+v('wa_oth'):v('wa_why');
+ const msg=['Salaam Alaikum,','','I am requesting to join the Baab-ul-Ilm WhatsApp community.','','*Name:* '+v('wa_name'),'*Phone:* '+v('wa_tel'),'*City:* '+v('wa_city'),'*Reason:* '+why,'','Sent via the Baab-ul-Ilm website'].join('\n');
+ const a=document.createElement('a');a.href='https://wa.me/'+MEMBER_WA+'?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();$('wad').close();f.reset();$('wa_otw').hidden=true;$('nlf').reset()};wire('[data-give]',DONATE_URL,'Online giving link coming soon');
+// Membership application -> WhatsApp (07813 037441)
+
+
+// Funeral & marhum services -> WhatsApp (07813 037441)
+const bf=$('bform');
+const bsec={majlis:'b_majlis',funeral:'b_funeral',burial:'b_burial'};
+bf.querySelectorAll('[name=b_type]').forEach(r=>r.onchange=()=>{Object.entries(bsec).forEach(([k,id])=>$(id).disabled=k!==r.value);$('b_contact').disabled=false});
+const firstBad=f=>{const bad=f.querySelector('fieldset:not([disabled]) input:invalid,fieldset:not([disabled]) select:invalid,fieldset:not([disabled]) textarea:invalid')||f.querySelector('[name=b_type]:invalid');if(!bad)return null;
+ const nm=bad.type==='radio'?(bad.name==='b_type'?'How can we help?':bad.closest('div').parentElement.firstElementChild.textContent):bad.closest('label').firstChild.textContent;return[bad,nm.trim()]};
+const ticks=id=>[...$(id).querySelectorAll('input:checked')].map(x=>x.value);
+bf.onsubmit=e=>{e.preventDefault();const b=firstBad(bf);if(b){$('berr').textContent='Please complete: '+b[1];b[0].focus();return}
+ $('berr').textContent='';const v=id=>$(id).value.trim(),r=n=>(document.querySelector(`[name=${n}]:checked`)||{}).value||'';const t=r('b_type');
+ let L=['Salaam Alaikum,',''];
+ if(t==='majlis'){L.push('*Majlis / Fatiha request*','','*Marhum/a:* '+v('mj_name')+(v('mj_fname')?' (of '+v('mj_fname')+')':''),'*Date of wafat:* '+(fd($('mj_date').value)||'—'),'*Requested by:* '+v('mj_rel'),'',
+  '*Would like:* '+(ticks('mj_what').join(', ')||'Not specified'),'*Preferred programme:* '+r('mj_when'),'*Preferred date:* '+(fd($('mj_pref').value)||'—'),'*Occasion:* '+(v('mj_occ')||'—'))}
+ if(t==='funeral'){L.push('*Funeral arrangements*','','*Deceased:* '+v('fn_name')+(v('fn_fname')?' (of '+v('fn_fname')+')':''),'*Gender:* '+v('fn_sex')+(v('fn_age')?'   *Age:* '+v('fn_age'):''),
+  '*Date of death:* '+fd($('fn_date').value)+(v('fn_time')?' at '+v('fn_time'):''),'*Currently at:* '+v('fn_where')+(v('fn_place')?' — '+v('fn_place'):''),'*MCCD issued:* '+v('fn_mccd'),'',
+  '*Help needed:* '+(ticks('fn_help').join(', ')||'Not specified'),'*Burial preference:* '+(v('fn_burial')||'—'),...(v('fn_more')?['*Notes:* '+v('fn_more')]:[]))}
+ if(t==='burial'){L.push('*Burial information enquiry*','',v('bu_q'))}
+ L.push('','*Contact:* '+v('bc_name')+(v('bc_rel')?' ('+v('bc_rel')+')':''),'*Phone:* '+v('bc_tel'),...(v('bc_email')?['*Email:* '+v('bc_email')]:[]),'','Sent via the Baab-ul-Ilm website, '+lon.toLocaleDateString('en-GB'));
+ const a=document.createElement('a');a.href='https://wa.me/'+MEMBER_WA+'?text='+encodeURIComponent(L.join('\n'));a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+
+// Madressa waiting list -> WhatsApp
+[['q_eth','Other','q_ethw','q_ethd'],['q_sen','Yes','q_senw','q_send']].forEach(([sel,val,w,inp])=>$(sel).onchange=()=>{const o=$(sel).value===val;$(w).hidden=!o;$(inp).required=o});
+$('qform').onsubmit=e=>{e.preventDefault();const f=e.target;
+ if(!f.checkValidity()){const bad=f.querySelector('input:invalid,select:invalid,textarea:invalid');$('qerr').textContent='Please complete: '+bad.closest('label').firstChild.textContent.trim();bad.focus();return}
+ $('qerr').textContent='';const v=id=>$(id).value.trim();
+ const msg=['Salaam Alaikum,','','I would like to join the *Madressa waiting list* for my child.','',
+  '*Child:* '+v('q_name'),'*Gender:* '+v('q_sex'),'*School year:* '+v('q_year'),'*Ethnicity:* '+(v('q_eth')==='Other'?(v('q_ethd')||'Other'):v('q_eth')),
+  '*Special educational needs:* '+(v('q_sen')==='Yes'?'Yes, '+v('q_send'):'No'),'',
+  "*Qur'an reading:* "+v('q_quran'),'*Islamic knowledge:* '+v('q_know'),'*Previous Madressa:* '+(v('q_prev')||'None'),'*Can attend every Saturday:* '+v('q_commit'),'',
+  '*Parent/guardian:* '+v('q_par'),'*Phone:* '+v('q_tel'),'','I understand this is an expression of interest only and further checks will follow.','Sent via the Baab-ul-Ilm website'].join('\n');
+ const a=document.createElement('a');a.href='https://wa.me/'+MEMBER_WA+'?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+
+// Contact the Jamaat office -> WhatsApp
+document.querySelectorAll('[data-office]').forEach(a=>a.onclick=e=>{e.preventDefault();nav.classList.remove('open');mb.setAttribute('aria-expanded',false);$('oferr').textContent='';$('ofd').showModal();setTimeout(()=>$('of_name').focus(),50)});
+$('ofd').querySelector('[data-close]').onclick=()=>$('ofd').close();
+$('ofd').addEventListener('click',e=>{if(e.target.id==='ofd')$('ofd').close()});
+$('off').onsubmit=e=>{e.preventDefault();const f=e.target;
+ if(!f.checkValidity()){const bad=f.querySelector('input:invalid,select:invalid,textarea:invalid');$('oferr').textContent='Please complete: '+bad.closest('label').firstChild.textContent.trim();bad.focus();return}
+ const v=id=>$(id).value.trim();
+ const msg=['Salaam Alaikum,','','*Enquiry: '+v('of_type')+'*','','*Name:* '+v('of_name'),'*Phone:* '+v('of_tel'),'',v('of_msg'),'','Sent via the Baab-ul-Ilm website'].join('\n');
+ const a=document.createElement('a');a.href='https://wa.me/'+MEMBER_WA+'?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();$('ofd').close();f.reset()};
+
+route();
+}
+</script>
+</body>
+</html>

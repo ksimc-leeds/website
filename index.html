@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="The Baab-ul-Ilm Centre, home of the Khoja Shia Ithna-Asheri Muslim Community of Leeds: prayer times, programmes, Madressa and contact.">
@@ -90,7 +90,7 @@ label{display:grid;gap:6px;font-weight:600;color:var(--head)}input,textarea{widt
 <header class="bar"><div class="wrap">
 <a class="logo" href="#home"><img src="logo-crop.png" alt="Baab-ul-Ilm"><span class="lt"><b>The KSIMC of Leeds</b><small>Baab-ul-Ilm Centre</small></span></a>
 <nav class="mnav" id="nav" aria-label="Main"><ul id="navul"></ul></nav>
-<div class="hbtn"><a class="btn out" href="#live">Watch live</a><a class="btn" href="https://givealittle.co/campaigns/66aec8e3-f413-4e62-aac0-0ed92408ac64" target="_blank" rel="noopener">Donate</a></div>
+<div class="hbtn"><a class="btn out" href="#live">Watch live</a><a class="btn" href="#gift-aid">Donate</a></div>
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 
@@ -102,7 +102,7 @@ label{display:grid;gap:6px;font-weight:600;color:var(--head)}input,textarea{widt
 <a href="https://www.instagram.com/baabulilm_leeds/"><svg viewBox="0 0 24 24"><defs><linearGradient id="igs" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9a23b"/><stop offset=".5" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" fill="url(#igs)"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17" cy="7" r="1.1" fill="#fff"/></svg><span>Instagram</span></a>
 <a href="https://www.youtube.com/@baabulilmleeds"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#e5383b"/><path d="M10 9v6l5-3z" fill="#fff"/></svg><span>YouTube</span></a>
 <a href="https://wa.me/447813037441?text=Salaam%20Alaikum%2C%20I%27m%20messaging%20about%20Ask%20a%20Sheikh%20a%20Question%20on%20the%20Baab-ul-Ilm%20website.%20My%20question%20is%3A%20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M10 10a2 2 0 1 1 2.8 1.8c-.5.3-.8.6-.8 1.2"/><circle cx="12" cy="15.6" r=".4" fill="currentColor"/></svg><span>Ask a Sheikh a question</span></a>
-<a href="https://givealittle.co/campaigns/66aec8e3-f413-4e62-aac0-0ed92408ac64" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Donate</span></a>
+<a href="#gift-aid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Donate</span></a>
 </nav>
 
 <main>
@@ -375,7 +375,7 @@ th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}th{b
 <p style="color:var(--mute);font-size:18px">Your donations keep the Baab-ul-Ilm Centre open — prayers, majalis, the Madressa and support for families in need.</p>
 <div class="card" style="padding:28px">
 <h3>Give online</h3><p>Give securely online through our Give A Little page.</p>
-<p style="margin-top:18px"><a class="btn acc" href="#" data-give target="_blank" rel="noopener" style="min-width:220px">♥ Donate online</a></p>
+<p style="margin-top:18px"><a class="btn acc" href="#gift-aid" style="min-width:220px">♥ Donate online</a></p>
 </div>
 <div class="grid" style="margin-top:16px">
 <div class="card"><h3>Gift Aid</h3><p>UK taxpayers can add 25% to their gift at no extra cost. Ask us for a declaration form.</p></div>
@@ -542,6 +542,58 @@ fieldset[disabled]{display:none}
 <p style="margin:0"><button class="btn acc" type="submit" style="min-width:240px">Join the waiting list</button></p>
 <p class="note" style="margin:0">This opens WhatsApp with your details ready to send to the Jamaat.</p>
 </form>
+</div></section>
+</div>
+
+<!-- GIFT AID STEP -->
+<div data-view="gift-aid">
+<style>
+.ga-ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:26px 0}
+@media(max-width:640px){.ga-ch{grid-template-columns:1fr}}
+.ga-ch button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:24px;border-radius:18px;border:2px solid var(--line);background:#fff;font:inherit;cursor:pointer;color:var(--ink)}
+.ga-ch button b{font-size:19px;color:var(--head)}
+.ga-ch button.yes{border-color:var(--navy);background:#eef4fb}
+.ga-ch button:hover{border-color:var(--acc)}
+.ga-dec{background:var(--soft);border-radius:14px;padding:18px 20px;font-size:15px;line-height:1.6}
+.ga-dec label.chk{align-items:flex-start;font-weight:500}
+.ga-done{text-align:center;padding:30px 10px}
+</style>
+<section class="sec"><div class="wrap" style="max-width:760px">
+<span class="kick">Donate</span>
+<h1>Add Gift Aid to your donation?</h1>
+<p style="color:var(--mute);font-size:18px">If you're a UK taxpayer, Gift Aid lets the Jamaat claim an extra 25p for every £1 you give, at no extra cost to you.</p>
+<div id="ga-step1" class="ga-ch">
+<button type="button" class="yes" id="ga-yes"><b>Yes, add Gift Aid</b><span>Fill in a short declaration, then continue to donate.</span></button>
+<button type="button" id="ga-no"><b>No thanks</b><span>Continue straight to the donation page.</span></button>
+</div>
+<form id="gaf" class="mf" novalidate hidden>
+<fieldset><legend>Your details</legend>
+<div class="two2">
+<label>Title<select class="f" id="ga_title"><option value="">Choose…</option><option>Mr</option><option>Mrs</option><option>Miss</option><option>Ms</option><option>Dr</option></select></label>
+<label>First name<input id="ga_first" autocomplete="given-name" required></label>
+<label>Surname<input id="ga_last" autocomplete="family-name" required></label>
+<label>Email (optional)<input id="ga_email" type="email" autocomplete="email"></label>
+</div>
+<label>Home address<textarea id="ga_addr" rows="2" autocomplete="street-address" required></textarea></label>
+<div class="two2">
+<label>Postcode<input id="ga_pc" autocomplete="postal-code" required></label>
+<label>Donation amount (£)<input id="ga_amt" type="number" min="1" step="0.01" inputmode="decimal" required></label>
+</div>
+</fieldset>
+<fieldset><legend>Gift Aid declaration</legend>
+<div class="ga-dec">
+<label class="chk"><input type="checkbox" id="ga_ok" required><span>I want to Gift Aid my donation and any donations I make in the future or have made in the past 4 years to The KSIMC of Leeds (registered charity no. 514781). I am a UK taxpayer and understand that if I pay less Income Tax and/or Capital Gains Tax than the amount of Gift Aid claimed on all my donations in that tax year it is my responsibility to pay any difference.</span></label>
+</div>
+<p class="note" style="margin:0">Please tell us if you want to cancel this declaration, change your name or home address, or no longer pay enough tax on your income and/or capital gains. Your details are used only for Gift Aid and kept as HMRC requires.</p>
+</fieldset>
+<p class="err" id="gaerr" role="alert"></p>
+<p style="margin:0"><button class="btn acc" type="submit" id="ga-send" style="min-width:260px">Submit and continue to donate</button></p>
+</form>
+<div id="ga-done" class="ga-done card" hidden>
+<h3>Thank you</h3>
+<p>Your Gift Aid declaration has been sent. Taking you to the donation page…</p>
+<p style="margin-top:16px"><a class="btn" id="ga-go" href="#">Continue to donate</a></p>
+</div>
 </div></section>
 </div>
 
@@ -845,6 +897,26 @@ $('off').onsubmit=e=>{e.preventDefault();const f=e.target;
  const v=id=>$(id).value.trim();
  const msg=['Salaam Alaikum,','','*Enquiry: '+v('of_type')+'*','','*Name:* '+v('of_name'),'*Phone:* '+v('of_tel'),'',v('of_msg'),'','Sent via the Baab-ul-Ilm website'].join('\n');
  const a=document.createElement('a');a.href='https://wa.me/'+MEMBER_WA+'?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();$('ofd').close();f.reset()};
+
+// Gift Aid step -> FormSubmit email, then Give A Little
+const GIFTAID_EMAIL='rasool@baabulilm.co.uk';
+const goDonate=()=>{location.href=DONATE_URL};
+$('ga-go').href=DONATE_URL;
+$('ga-no').onclick=goDonate;
+$('ga-yes').onclick=()=>{$('ga-step1').hidden=true;$('gaf').hidden=false;$('ga_first').focus()};
+$('gaf').onsubmit=async e=>{e.preventDefault();const f=e.target;
+ if(!f.checkValidity()){const bad=f.querySelector('input:invalid,select:invalid,textarea:invalid');$('gaerr').textContent=bad.type==='checkbox'?'Please tick the Gift Aid declaration.':'Please complete: '+bad.closest('label').firstChild.textContent.trim();bad.focus();return}
+ $('gaerr').textContent='';const v=id=>$(id).value.trim();const btn=$('ga-send');btn.disabled=true;btn.textContent='Sending…';
+ const today=lon.toLocaleDateString('en-GB');
+ const data={_subject:'Gift Aid declaration: '+v('ga_first')+' '+v('ga_last'),_template:'table',_captcha:'false',
+  Title:v('ga_title'),'First name':v('ga_first'),Surname:v('ga_last'),'Home address':v('ga_addr').replace(/\n+/g,', '),Postcode:v('ga_pc').toUpperCase(),Email:v('ga_email')||'Not given',
+  'Donation amount':'£'+v('ga_amt'),'Date of declaration':today,
+  Declaration:'Ticked: Gift Aid on this donation and any made in the future or the past 4 years to The KSIMC of Leeds (charity 514781). Confirmed UK taxpayer and responsible for any shortfall.'};
+ let ok=false;
+ try{const r=await fetch('https://formsubmit.co/ajax/'+GIFTAID_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});ok=r.ok}catch(err){}
+ if(!ok){const body=Object.entries(data).filter(([k])=>!k.startsWith('_')).map(([k,x])=>k+': '+x).join('\n');
+  location.href='mailto:'+GIFTAID_EMAIL+'?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(body)}
+ f.hidden=true;$('ga-done').hidden=false;setTimeout(goDonate,ok?2500:6000)};
 
 route();
 }

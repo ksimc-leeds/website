@@ -402,8 +402,6 @@ th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}th{b
 select.f{width:100%}
 .err{color:#c62828;font-weight:600;margin:0}
 </style>
-<!-- BEREAVEMENT -->
-<div data-view="bereavement">
 <style>
 .rtype{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
 .rtype label{position:relative;display:grid;gap:4px;border:1.5px solid var(--line);border-radius:6px;padding:16px;cursor:pointer;font-weight:400;color:var(--mute)}
@@ -414,95 +412,11 @@ select.f{width:100%}
 .urgent p{margin:0;flex:1 1 260px}
 fieldset[disabled]{display:none}
 </style>
-<section class="sec"><div class="wrap" style="max-width:820px">
-<h1>Funeral & marhum services</h1>
-<p style="color:var(--mute);font-size:18px">Inna lillahi wa inna ilayhi raji'un. Let us know how we can help — a majlis or Fatiha for a loved one, arranging a funeral, or questions about burial.</p>
-<div class="urgent"><p><b>A death has just happened?</b> Please call straight away as well as filling in the form.</p><a class="btn" href="tel:+447813037441">Call 07813 037441</a></div>
-<form id="bform" class="mf" novalidate style="margin-top:22px">
-<fieldset><legend>How can we help?</legend>
-<div class="rtype">
-<label><input type="radio" name="b_type" value="majlis" required><b>Majlis or Fatiha</b>Isal-e-thawab, names read out, niyaz or Qur'an for a marhum</label>
-<label><input type="radio" name="b_type" value="funeral"><b>Arrange a funeral</b>Ghusl, kafan, namaz-e-mayyit and burial</label>
-<label><input type="radio" name="b_type" value="burial"><b>Burial information</b>Questions about burial, costs or the process</label>
-</div></fieldset>
-
-<fieldset id="b_majlis" disabled><legend>Majlis or Fatiha</legend>
-<div class="two2">
-<label>Marhum/marhuma's full name<input id="mj_name" required></label>
-<label>Father's or husband's name<input id="mj_fname"></label>
-<label>Date of wafat (if known)<input id="mj_date" type="date"></label>
-<label>Your relationship to them<input id="mj_rel" placeholder="e.g. son, daughter, wife" required></label>
-</div>
-<div><div style="font-weight:600;color:var(--head);margin-bottom:8px">What would you like? (tick all that apply)</div>
-<div class="opts" id="mj_what">
-<label><input type="checkbox" value="Fatiha / name read out (isal-e-thawab)">Fatiha / name read out</label>
-<label><input type="checkbox" value="Full majlis">Full majlis</label>
-<label><input type="checkbox" value="Sponsor niyaz">Sponsor niyaz</label>
-<label><input type="checkbox" value="Qur'an recitation / khatm">Qur'an recitation / khatm</label>
-</div></div>
-<div><div style="font-weight:600;color:var(--head);margin-bottom:8px">Which programme would you prefer?</div>
-<div class="opts">
-<label><input type="radio" name="mj_when" value="Thursday night programme" required>Thursday night</label>
-<label><input type="radio" name="mj_when" value="A Kushali (wiladat) programme">Kushali (wiladat)</label>
-<label><input type="radio" name="mj_when" value="A Wafat / Shahadat programme">Wafat / Shahadat</label>
-<label><input type="radio" name="mj_when" value="A specific date">A specific date</label>
-<label><input type="radio" name="mj_when" value="Any suitable programme">Any suitable programme</label>
-</div></div>
-<div class="two2">
-<label>Preferred date (optional)<input id="mj_pref" type="date"></label>
-<label>Occasion (optional)<select class="f" id="mj_occ"><option value="">—</option><option>3rd day (Ziyarat)</option><option>7th day</option><option>40th day (Chehlum)</option><option>Barsi (yearly anniversary)</option><option>General isal-e-thawab</option></select></label>
-</div>
-</fieldset>
-
-<fieldset id="b_funeral" disabled><legend>Funeral details</legend>
-<div class="two2">
-<label>Full name of the deceased<input id="fn_name" required></label>
-<label>Father's or husband's name<input id="fn_fname"></label>
-<label>Gender<select class="f" id="fn_sex" required><option value="">Choose…</option><option>Male</option><option>Female</option></select></label>
-<label>Age<input id="fn_age" inputmode="numeric"></label>
-<label>Date of death<input id="fn_date" type="date" required></label>
-<label>Time of death (approx.)<input id="fn_time" type="time"></label>
-</div>
-<label>Where are they now?<select class="f" id="fn_where" required><option value="">Choose…</option><option>Hospital</option><option>At home</option><option>Hospice / care home</option><option>Coroner</option><option>Funeral director</option><option>Other</option></select></label>
-<label>Name of hospital or address<input id="fn_place"></label>
-<label>Has the doctor issued the Medical Certificate of Cause of Death (MCCD)?<select class="f" id="fn_mccd" required><option value="">Choose…</option><option>Yes</option><option>Not yet</option><option>Coroner involved</option><option>Not sure</option></select></label>
-<div><div style="font-weight:600;color:var(--head);margin-bottom:8px">What help do you need? (tick all that apply)</div>
-<div class="opts" id="fn_help">
-<label><input type="checkbox" value="Ghusl">Ghusl</label>
-<label><input type="checkbox" value="Kafan">Kafan</label>
-<label><input type="checkbox" value="Namaz-e-mayyit at the Centre">Namaz-e-mayyit</label>
-<label><input type="checkbox" value="Burial arrangements">Burial</label>
-<label><input type="checkbox" value="Paperwork / registration guidance">Paperwork guidance</label>
-<label><input type="checkbox" value="Majlis / Fatiha afterwards">Majlis afterwards</label>
-</div></div>
-<label>Burial preference (cemetery, or repatriation abroad)<input id="fn_burial" placeholder="e.g. local cemetery, or repatriation to…"></label>
-<label>Anything else we should know<textarea id="fn_more" rows="3"></textarea></label>
-</fieldset>
-
-<fieldset id="b_burial" disabled><legend>Burial information</legend>
-<label>What would you like to know?<textarea id="bu_q" rows="5" required placeholder="e.g. costs, which cemetery, pre-arranging a plot, repatriation"></textarea></label>
-</fieldset>
-
-<fieldset id="b_contact" disabled><legend>Your details</legend>
-<div class="two2">
-<label>Your name<input id="bc_name" autocomplete="name" required></label>
-<label>Phone<input id="bc_tel" type="tel" autocomplete="tel" required></label>
-<label>Relationship to the deceased<input id="bc_rel"></label>
-<label>Email (optional)<input id="bc_email" type="email" autocomplete="email"></label>
-</div></fieldset>
-
-<p class="err" id="berr" role="alert"></p>
-<p style="margin:0"><button class="btn acc" type="submit" style="min-width:240px">Submit</button></p>
-<p class="note" style="margin:0">Submitting opens WhatsApp with your details ready to send to the Jamaat.</p>
-</form>
-</div></section>
-</div>
-
 <!-- FORMS -->
 <div data-view="forms">
 <section class="sec"><div class="wrap">
 <h1>Forms & services</h1>
-<p style="color:var(--mute);max-width:44em">Request any form below and the office will reply by email. Write to <b>info@baabulilm.co.uk</b> or call 07813 037441.</p>
+<p style="color:var(--mute);max-width:44em">Use the forms below, or contact the Jamaat office about anything else, including funerals, nikah and hall bookings.</p>
 <div class="grid" id="forms"></div>
 </div></section>
 </div>
@@ -833,8 +747,7 @@ $('people').innerHTML=TEAM.map(p=>`<div class="mbr" style="--c:${p[2]}"><div cla
 
 // forms
 $('forms').innerHTML=[['Education','Madressa waiting list','Register your interest in a Saturday Madressa place for your child.','#madressa-enquiry','Join waiting list'],
- ['Bereavement','Funeral & marhum services','Request a majlis or Fatiha for a marhum, arrange ghusl, kafan, namaz-e-mayyit and burial, or ask about burial.','#bereavement','Open form'],
- ['Enquiries','Contact the Jamaat office','For example: hall and facility bookings, nikah, membership, volunteering and more.','office','Contact us']]
+ ['Enquiries','Contact the Jamaat office','For example: funerals and marhum services, nikah, hall bookings, membership, volunteering and more.','office','Contact us']]
  .map(f=>`<div class="card"><div class="kick">${f[0]}</div><h3>${f[1]}</h3><p>${f[2]}</p><p style="margin-top:14px"><a class="btn out" href="${f[3]==='office'?'#':f[3]}"${f[3]==='office'?' data-office':''}>${f[4]}</a></p></div>`).join('');
 
 // quick-donate icons remember the chosen category
@@ -858,24 +771,7 @@ $('waf').onsubmit=e=>{e.preventDefault();const f=e.target;
 // Membership application -> WhatsApp (07813 037441)
 
 
-// Funeral & marhum services -> WhatsApp (07813 037441)
-const bf=$('bform');
-const bsec={majlis:'b_majlis',funeral:'b_funeral',burial:'b_burial'};
-bf.querySelectorAll('[name=b_type]').forEach(r=>r.onchange=()=>{Object.entries(bsec).forEach(([k,id])=>$(id).disabled=k!==r.value);$('b_contact').disabled=false});
-const firstBad=f=>{const bad=f.querySelector('fieldset:not([disabled]) input:invalid,fieldset:not([disabled]) select:invalid,fieldset:not([disabled]) textarea:invalid')||f.querySelector('[name=b_type]:invalid');if(!bad)return null;
- const nm=bad.type==='radio'?(bad.name==='b_type'?'How can we help?':bad.closest('div').parentElement.firstElementChild.textContent):bad.closest('label').firstChild.textContent;return[bad,nm.trim()]};
-const ticks=id=>[...$(id).querySelectorAll('input:checked')].map(x=>x.value);
-bf.onsubmit=e=>{e.preventDefault();const b=firstBad(bf);if(b){$('berr').textContent='Please complete: '+b[1];b[0].focus();return}
- $('berr').textContent='';const v=id=>$(id).value.trim(),r=n=>(document.querySelector(`[name=${n}]:checked`)||{}).value||'';const t=r('b_type');
- let L=['Salaam Alaikum,',''];
- if(t==='majlis'){L.push('*Majlis / Fatiha request*','','*Marhum/a:* '+v('mj_name')+(v('mj_fname')?' (of '+v('mj_fname')+')':''),'*Date of wafat:* '+(fd($('mj_date').value)||'—'),'*Requested by:* '+v('mj_rel'),'',
-  '*Would like:* '+(ticks('mj_what').join(', ')||'Not specified'),'*Preferred programme:* '+r('mj_when'),'*Preferred date:* '+(fd($('mj_pref').value)||'—'),'*Occasion:* '+(v('mj_occ')||'—'))}
- if(t==='funeral'){L.push('*Funeral arrangements*','','*Deceased:* '+v('fn_name')+(v('fn_fname')?' (of '+v('fn_fname')+')':''),'*Gender:* '+v('fn_sex')+(v('fn_age')?'   *Age:* '+v('fn_age'):''),
-  '*Date of death:* '+fd($('fn_date').value)+(v('fn_time')?' at '+v('fn_time'):''),'*Currently at:* '+v('fn_where')+(v('fn_place')?' — '+v('fn_place'):''),'*MCCD issued:* '+v('fn_mccd'),'',
-  '*Help needed:* '+(ticks('fn_help').join(', ')||'Not specified'),'*Burial preference:* '+(v('fn_burial')||'—'),...(v('fn_more')?['*Notes:* '+v('fn_more')]:[]))}
- if(t==='burial'){L.push('*Burial information enquiry*','',v('bu_q'))}
- L.push('','*Contact:* '+v('bc_name')+(v('bc_rel')?' ('+v('bc_rel')+')':''),'*Phone:* '+v('bc_tel'),...(v('bc_email')?['*Email:* '+v('bc_email')]:[]),'','Sent via the Baab-ul-Ilm website, '+lon.toLocaleDateString('en-GB'));
- const a=document.createElement('a');a.href='https://wa.me/'+MEMBER_WA+'?text='+encodeURIComponent(L.join('\n'));a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+
 
 // Madressa waiting list -> WhatsApp
 [['q_eth','Other','q_ethw','q_ethd'],['q_sen','Yes','q_senw','q_send']].forEach(([sel,val,w,inp])=>$(sel).onchange=()=>{const o=$(sel).value===val;$(w).hidden=!o;$(inp).required=o});

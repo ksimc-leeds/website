@@ -680,7 +680,17 @@ addEventListener('hashchange',route);
 
 // dates
 const greg=lon.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-let hij='';try{hij=new Intl.DateTimeFormat('en-GB-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/London'}).format(new Date(now.getTime()+HIJRI_ADJ*864e5)).replace(/\s*AH$/,'')}catch(e){}
+// Islamic date: ask the device only for numbers, use our own month names
+// (some phones label month 7 as "July" and add "BC"). If the device can't
+// do the Islamic calendar at all, show nothing rather than risk a wrong date.
+const HM=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Akhira','Rajab',"Sha'ban",'Ramadhan','Shawwal',"Dhul Qa'da",'Dhul Hijja'];
+function hijriParts(d){
+ try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'Europe/London'});
+  if(/islamic/.test(f.resolvedOptions().calendar)){const o={};f.formatToParts(d).forEach(x=>o[x.type]=x.value);
+   const D=parseInt(o.day,10),M=parseInt(o.month,10),Y=parseInt(o.year,10);
+   if(D>=1&&D<=30&&M>=1&&M<=12&&Y>1300&&Y<1800)return[D,M,Y]}}catch(e){}
+ return null}
+let hij='';try{const h=hijriParts(new Date(now.getTime()+HIJRI_ADJ*864e5));if(h)hij=h[0]+' '+HM[h[1]-1]+' '+h[2]}catch(e){}
 $('gd').textContent=lon.toLocaleDateString('en-GB',{weekday:'long'})+' '+greg;$('hd').textContent=hij;
 $('pdate').textContent=greg+(hij?' · '+hij+' AH':'');$('hhij').textContent=hij?hij+' AH':'';
 

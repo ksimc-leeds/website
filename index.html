@@ -395,7 +395,7 @@ th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}th{b
 <h3>Executive committee</h3>
 <div class="team" id="people"></div>
 <div class="join"><p><b>Want to help?</b> Volunteers keep every programme running — from niyaz and set-up to the Madressa and youth activities.</p><a class="btn" href="#" data-wa>Get involved on WhatsApp</a></div>
-<p class="note">Charity trustees as registered with the Charity Commission: Rasool Bhamani, Dr Salim Meghjee, Rashid Bhamani and Sameer Patel (charity no. 514781).</p>
+<p class="note">Charity trustees as registered with the Charity Commission: Rasool Bhamani, Salim Meghjee, Rashid Bhamani and Sameer Patel (charity no. 514781).</p>
 <h2 style="margin-top:40px">Proud member Jamaat of</h2>
 <div class="mem"><a href="https://www.coej.org"><img src="coej-logo.png" alt="Council of European Jamaats logo"><span>The Council of European Jamaats</span></a><a href="https://www.world-federation.org"><img src="wf-logo.png" alt="World Federation of KSIMC logo" style="height:40px"><span>The World Federation of KSIMC</span></a></div>
 </div></section>
@@ -785,7 +785,7 @@ const vids=[['ymoJ9mCj2PY','Muharram 1448','Sunni–Shia Unity: Excess & Neglect
 $('vids').innerHTML=vids.map(v=>`<a href="https://www.youtube.com/watch?v=${v[0]}"><div class="vt">${v[1]}</div><span>${v[2]}</span></a>`).join('');
 
 // trustees
-const TEAM=[['Rasool Bhamani','President','#164b7d',1],['Sameer Patel','Secretary','#164b7d',1],['Rashid Bhamani','Treasurer','#164b7d',1],['Dr Salim Meghjee','Committee member','#3d8fc6',1],['Ammaar Rahim','Committee member','#3d8fc6'],['Akeel Bhamani','Committee member','#3d8fc6']];
+const TEAM=[['Rasool Bhamani','President','#164b7d',1],['Sameer Patel','Secretary','#164b7d',1],['Rashid Bhamani','Treasurer','#164b7d',1],['Salim Meghjee','Committee member','#3d8fc6',1],['Ammaar Rahim','Committee member','#3d8fc6'],['Akeel Bhamani','Committee member','#3d8fc6']];
 $('people').innerHTML=TEAM.map(p=>`<div class="mbr" style="--c:${p[2]}"><div class="av">${p[0].replace('Dr ','').split(' ').map(x=>x[0]).join('')}</div><div><b>${p[0]}</b><span class="role">${p[1]}${p[3]?' <i class="tr">(Trustee)</i>':''}</span></div></div>`).join('');
 
 // forms

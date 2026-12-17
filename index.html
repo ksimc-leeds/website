@@ -29,7 +29,7 @@ p{margin:0 0 1em}a{color:inherit}
 .fp .dt small{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sky);font-weight:600}
 .fp .dt b{font-size:54px;line-height:1;font-weight:700}
 .fp .dt span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
-.fp .dt i{margin-top:10px;font-style:normal;font-family:Amiri,serif;font-size:17px;color:#cfe3f5}
+.fp .dt i{margin-top:10px;font-style:normal;font-size:13.5px;font-weight:500;color:#cfe3f5}
 .fp .bd{padding:28px 32px;display:flex;flex-direction:column;justify-content:center}
 .fp .kk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--acc)}
 .fp .live{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;background:rgba(61,143,198,.12);color:var(--acc);letter-spacing:.1em}
@@ -39,14 +39,16 @@ p{margin:0 0 1em}a{color:inherit}
 .fp .st{margin:0 0 6px;font-size:16px;font-weight:600;color:var(--ink)}
 .fp .sp{margin:0 0 20px;color:var(--mute);font-size:15px}
 .fp .sp b{color:var(--ink);font-weight:600}
-.fp ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:0;row-gap:8px}
-.fp li{position:relative;padding:16px 14px 4px 0;border-top:1px solid var(--line)}
-.fp li::before{content:'';position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--card);border:2px solid var(--acc)}
-.fp li.now::before{background:var(--acc)}
-.fp li.done{opacity:.5}
-.fp li time{display:block;font-size:19px;font-weight:700;color:var(--head)}
-.fp li span{display:block;margin-top:3px;font-size:13.5px;color:var(--mute);line-height:1.35}
-.fp li span b{display:block;color:var(--ink);font-weight:600}
+.fp ol{list-style:none;margin:4px 0 0;padding:0;border-top:1px solid var(--line);padding-top:14px}
+.fp li{position:relative;display:grid;grid-template-columns:76px 13px minmax(0,1fr);gap:0 16px;padding:0 0 14px}
+.fp li::before{content:'';position:absolute;left:92px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--card);border:2px solid var(--acc);z-index:1}
+.fp li::after{content:'';position:absolute;left:98px;top:19px;bottom:-7px;width:1px;background:var(--line)}
+.fp li:last-child{padding-bottom:0}.fp li:last-child::after{display:none}
+.fp li.done{opacity:.45}
+.fp li time{font-size:15.5px;font-weight:700;color:var(--head);white-space:nowrap}
+.fp li span{grid-column:3;font-size:15px;font-weight:500;color:var(--ink);line-height:1.4}
+.fp li span b{font-weight:400;color:var(--mute)}
+.fp li span b::before{content:' · '}
 .fp .sd{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:28px 26px;background:var(--tint);border-left:1px solid var(--line)}
 .fp .cd{margin-bottom:6px}
 .fp .cd small{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--mute)}
@@ -54,7 +56,7 @@ p{margin:0 0 1em}a{color:inherit}
 .fp .sd .btn{width:100%;min-height:46px;padding:0 16px;font-size:14.5px}
 .fp .where{margin:4px 0 0;font-size:13px;color:var(--mute);line-height:1.45}
 @media(max-width:980px){.fp{grid-template-columns:110px minmax(0,1fr)}.fp .sd{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);flex-direction:row;flex-wrap:wrap;align-items:center}.fp .cd{flex:1 1 100%}.fp .sd .btn{width:auto;flex:1 1 180px}.fp .dt b{font-size:44px}}
-@media(max-width:640px){.fp{grid-template-columns:1fr;border-radius:22px}.fp .dt{flex-direction:row;justify-content:flex-start;align-items:baseline;gap:10px;padding:16px 20px}.fp .dt b{font-size:30px}.fp .dt i{margin:0 0 0 auto;white-space:nowrap;font-size:16px}.fp .bd{padding:22px 20px}.fp ol{grid-template-columns:1fr 1fr}.fp .sd{padding:20px}}
+@media(max-width:640px){.fp{grid-template-columns:1fr;border-radius:22px}.fp .dt{flex-direction:row;justify-content:flex-start;align-items:baseline;gap:10px;padding:16px 20px}.fp .dt b{font-size:30px}.fp .dt i{margin:0 0 0 auto;white-space:nowrap}.fp .bd{padding:22px 20px}.fp li{grid-template-columns:62px 13px minmax(0,1fr);gap:0 14px}.fp li::before{left:76px}.fp li::after{left:82px}.fp li span b{display:block}.fp li span b::before{content:none}.fp .sd{padding:20px}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:8px;font:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:1.5px solid var(--navy);background:var(--navy);color:#fff;transition:background .2s,color .2s}
 .btn:hover{background:var(--deep);border-color:var(--deep)}
 .btn.acc{background:var(--navy);color:#fff}.btn.out{background:none;border-color:var(--navy);color:var(--navy)}.btn.out:hover{background:var(--navy);color:#fff}
@@ -955,7 +957,7 @@ const UPNEXT={
   const nowMin=ln.getHours()*60+ln.getMinutes(),toMin=t=>{const m=t.match(/(\d+):(\d+)(am|pm)/);return(+m[1]%12+(m[3]==='pm'?12:0))*60+ +m[2]};
   let cur=-1;if(dd===0&&n>=S)UPNEXT.items.forEach((it,i)=>{if(toMin(it[0])<=nowMin)cur=i});
   if(n>=S)$('fp-c').textContent=UPNEXT.items[Math.max(cur,0)][1];
-  lis.forEach((li,i)=>{li.classList.toggle('now',i===cur||(cur<0&&i===0));li.classList.toggle('done',cur>=0&&i<cur)})}
+  lis.forEach((li,i)=>li.classList.toggle('done',cur>=0&&i<cur))}
  tick();$('feat').hidden=false;setInterval(tick,30000)})();
 
 // Analytics: Google Analytics 4, only on the live domain and only after the visitor accepts

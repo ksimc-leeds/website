@@ -289,8 +289,7 @@ label{display:grid;gap:6px;font-weight:600;color:var(--head)}input,textarea{widt
 <div class="bd"><div class="kk"><span class="live" id="fp-b">Upcoming programme</span></div>
 <h2 id="fp-t"></h2><p class="st" id="fp-s"></p><ol id="fp-l"></ol></div>
 <div class="sd"><div class="cd"><small id="fp-cl">Starts in</small><b id="fp-c"></b></div>
-<a class="btn" id="feat-cal" href="#" download="baab-ul-ilm-programme.ics">Add to calendar</a>
-<a class="btn out" id="feat-share" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+<a class="btn" id="feat-share" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
 <a class="btn out" id="feat-live" href="#live">Watch live</a><p class="where" id="fp-n" hidden></p></div>
 </article></div></section>
 <section class="sec" style="padding-bottom:40px"><div class="wrap split">
@@ -940,10 +939,6 @@ const UPNEXT={
  if(UPNEXT.note){$('fp-n').textContent=UPNEXT.note;$('fp-n').hidden=false}
  const esc=x=>x.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
  $('fp-l').innerHTML=UPNEXT.items.map(i=>`<li><time>${i[0]}</time><span>${esc(i[1])}${i[2]?`<b>${esc(i[2])}</b>`:''}</span></li>`).join('');
- const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
- const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Baab-ul-Ilm//Programme//EN','BEGIN:VEVENT','UID:'+z(S)+'@baabulilm.co.uk','DTSTAMP:'+z(new Date()),'DTSTART:'+z(S),'DTEND:'+z(E),
-  'SUMMARY:'+UPNEXT.title+' – Baab-ul-Ilm','LOCATION:Baab-ul-Ilm Centre\\, 166 Shadwell Lane\\, Leeds LS17 8AD','DESCRIPTION:'+UPNEXT.items.map(i=>i[0]+' '+i[1]+(i[2]?' ('+i[2]+')':'')).join('\\n'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
- $('feat-cal').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
  const day=ls.toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long'});
  const msg=['*'+UPNEXT.title+'*',UPNEXT.sub,day+' at the Baab-ul-Ilm Centre','',...UPNEXT.items.map(i=>i[0]+' – '+i[1]+(i[2]?' ('+i[2]+')':'')),'','Watch live or find out more: https://www.baabulilm.co.uk'].join('\n');
  $('feat-share').href='https://wa.me/?text='+encodeURIComponent(msg);

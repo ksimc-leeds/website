@@ -1015,11 +1015,10 @@ document.querySelectorAll('.theme-t,.theme-m').forEach(b=>b.onclick=()=>{const r
 route();
 // ===== Upcoming programme card (shows until END, then hides itself) =====
 const UPNEXT={
- start:'2026-12-17T19:15:00Z', end:'2026-12-17T22:00:00Z', hijri:'Eve of 7 Rajab', kicker:'Shab-e-Juma',
- title:'Imam Musa al-Kazim (as) Day', sub:'Shab-e-Juma & Barsi Majlis for Marhum Sher Afghan',
- people:'With <b>Syed Muhammad Naqvi</b> and <b>Maulana Mujahid Rizvi</b> · Baab-ul-Ilm Centre', note:'',
- items:[['7:15pm','Amaal of Laylat al-Raghaib','First Thursday night of Rajab'],['7:55pm','Surah Yasin',''],['8:15pm','Dua Kumayl',''],
-  ['8:45pm','Lecture & Mehfil','Syed Muhammad Naqvi'],['9:10pm','Barsi Majlis (Urdu)','Maulana Mujahid Rizvi'],['9:35pm','Ziyarat Waritha','']]
+ start:'2026-12-20T12:05:00Z', end:'2026-12-20T14:30:00Z', hijri:'9 Rajab', kicker:'Wiladat',
+ title:'Wiladat of Imam Muhammad al-Taqi (as)', sub:'Wiladat Majlis', people:'', note:'',
+ items:[['12:05pm','Salat al-Zuhrain',''],['12:30pm','Quran recitation',''],['12:40pm','Qasida & poetry','Subject to reciters'],
+  ['12:50pm','Mehfil','Sayyid Muhammad Naqvi'],['1:35pm','Ziyarat','Followed by tabaruk']]
 };
 (function(){if(!UPNEXT||!UPNEXT.end)return;const S=new Date(UPNEXT.start),E=new Date(UPNEXT.end);if(!(new Date()<E))return;
  const L=d=>new Date(d.toLocaleString('en-US',{timeZone:'Europe/London'}));const ls=L(S);

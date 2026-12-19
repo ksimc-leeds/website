@@ -919,6 +919,8 @@ const CAL='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="c
 const IGI='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>';
 const ARR='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
 const ord=d=>{const m=/^(\d+) (\w+) (\d{4})$/.exec(d);if(!m)return d;const n=+m[1],s=n%10==1&&n!=11?'st':n%10==2&&n!=12?'nd':n%10==3&&n!=13?'rd':'th';return n+s+' '+({Jan:'January',Feb:'February',Mar:'March',Apr:'April',Jun:'June',Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'}[m[2]]||m[2])+' '+m[3]};
+// Posts from other accounts shown in News until a date ('until'), ahead of our own Instagram posts
+const PINNED_NEWS=[{until:'2027-01-18',img:'news-africa-camp-2027.jpg',pos:'center top',tag:'CoEJ',date:'19 Dec 2026',title:'Africa Youth Camp 2027 is back!',text:'CoEJ and AFED present a camp in Africa for boys aged 16, 28 June to 12 July 2027. Early bird from £999 until 10 January; registration closes 17 January.',link:'https://www.instagram.com/p/DhIRyGmBuqz/'}].filter(n=>Date.now()<new Date(n.until).getTime());
 const newsCard=n=>`<article><a class="th${n.vid?' vid':''}${n.img?'':' tile'}" href="${n.link}" style="${n.img?`background-image:url('${n.img}');background-position:${n.pos||'center'}`:`background:${n.bg}`}" aria-label="${n.title}">${n.img?'':`<small>${n.kick||''}</small><b>${n.label}</b>`}</a><div class="meta"><time>${ord(n.date)}</time><span class="tag">${n.tag}</span></div><h3><a href="${n.link}">${n.title}</a></h3><p>${n.text}</p><a class="more" href="${n.link}">Read more</a></article>`;
 const IG='https://www.instagram.com/baabulilm_leeds/';
 $('news').innerHTML=[
@@ -929,7 +931,7 @@ $('news').innerHTML=[
 // Instagram posts (insta/news.json made by update_news.py) replace the fallback news when present
 fetch('insta/news.json').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.posts||!j.posts.length)return;
  const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- $('news').innerHTML=j.posts.map(p=>newsCard({img:p.image?'insta/'+esc(p.image):'',tag:esc(p.type||'Instagram'),date:esc(p.date),title:esc(p.title),text:esc(p.text||''),link:/^https:\/\/www\.instagram\.com\//.test(p.link||'')?esc(p.link):IG,vid:p.type==='Video'})).join('')}).catch(()=>{});
+ $('news').innerHTML=[...PINNED_NEWS.map(newsCard),...j.posts.map(p=>newsCard({img:p.image?'insta/'+esc(p.image):'',tag:esc(p.type||'Instagram'),date:esc(p.date),title:esc(p.title),text:esc(p.text||''),link:/^https:\/\/www\.instagram\.com\//.test(p.link||'')?esc(p.link):IG,vid:p.type==='Video'}))].slice(0,4).join('')}).catch(()=>{});
 
 // videos
 const vids=[['ymoJ9mCj2PY','Muharram 1448','Sunni–Shia Unity: Excess & Neglect | Sheikh Wael El Zain'],['DfTx6Pkry6c','13 Rajab','Imam Ali (as): The man of merits | Sayed Mohammad Naqvi'],['iV4x2BUNYJc','Wafat Sayyida Fatima (sa)','Part 2 | Dr Imran Panjwani'],['_KxbtKR0bvA','Laylatul Qadr',"The Qur'an and Imam Ali (as) | Part 3"]];

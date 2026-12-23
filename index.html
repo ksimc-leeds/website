@@ -1017,10 +1017,10 @@ document.querySelectorAll('.theme-t,.theme-m').forEach(b=>b.onclick=()=>{const r
 route();
 // ===== Upcoming programme card (shows until END, then hides itself) =====
 const UPNEXT={
- start:'2026-12-20T12:05:00Z', end:'2026-12-20T14:30:00Z', hijri:'9 Rajab', kicker:'Wiladat',
- title:'Wiladat of Imam Muhammad al-Taqi (as)', sub:'Wiladat Majlis', people:'', note:'',
- items:[['12:05pm','Salat al-Zuhrain',''],['12:30pm','Quran recitation',''],['12:40pm','Qasida & poetry','Subject to reciters'],
-  ['12:50pm','Mehfil','Sayyid Muhammad Naqvi'],['1:35pm','Ziyarat','Followed by tabaruk']]
+ start:'2026-12-23T19:30:00Z', end:'2026-12-23T22:00:00Z', hijri:'Eve of 13 Rajab', kicker:'Wiladat',
+ title:'Wiladat of Imam Ali (as)', sub:'Wiladat Eve celebration', people:'', note:'',
+ items:[['7:30pm','Quran recitation',''],['7:40pm','Hadith-e-Kisa',''],['7:55pm','Urdu poetry',''],
+  ['8:15pm','English lecture','Sayyid Muhammad Naqvi'],['9:05pm','Qasida','Owais Hassan'],['9:35pm','Ziyarat','']]
 };
 (function(){if(!UPNEXT||!UPNEXT.end)return;const S=new Date(UPNEXT.start),E=new Date(UPNEXT.end);if(!(new Date()<E))return;
  const L=d=>new Date(d.toLocaleString('en-US',{timeZone:'Europe/London'}));const ls=L(S);

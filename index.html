@@ -220,7 +220,7 @@ label{display:grid;gap:6px;font-weight:600;color:var(--head)}input,textarea{widt
 @media(max-width:860px){.split{grid-template-columns:1fr}}
 .shead{max-width:640px;margin-bottom:34px}.shead p{color:var(--mute);margin:0}
 .shead.c{text-align:center;margin-inline:auto}
-.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media(max-width:1000px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.pillars{grid-template-columns:1fr}}
 .pillars a{display:flex;flex-direction:column;gap:10px;padding:28px 26px;border-radius:20px;background:var(--card);box-shadow:0 1px 2px rgba(13,44,77,.05);text-decoration:none;transition:background .2s,transform .2s}
 .pillars a:hover{background:var(--card);box-shadow:0 14px 30px rgba(13,44,77,.1);transform:translateY(-3px)}
@@ -230,8 +230,6 @@ label{display:grid;gap:6px;font-weight:600;color:var(--head)}input,textarea{widt
 .pillars a.photo:hover{background:linear-gradient(180deg,rgba(13,44,77,0) 25%,rgba(13,44,77,.95) 75%),var(--img) var(--pos,center 22%)/cover var(--deep)}
 .pillars a.photo h3{color:#fff}.pillars a.photo p{color:#d6e2ef;flex:none}.pillars a.photo .more{color:#fff;border-color:#7cc0ee}
 .pillars a[data-office]{background:linear-gradient(160deg,var(--navy),var(--deep));color:#fff}.pillars a[data-office]:hover{background:linear-gradient(160deg,#1b5891,var(--deep))}.pillars a[data-office] h3{color:#fff}.pillars a[data-office] p{color:#c9d6e5}.pillars a[data-office] i{background:rgba(255,255,255,.12);color:#fff}.pillars a[data-office] .more{color:#fff;border-color:#7cc0ee}
-.sen-img{height:300px;border-radius:20px;margin:26px 0 22px;background:url(seniors.jpg) 38% center/cover}@media(max-width:560px){.sen-img{height:200px}}
-.sen-facts{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))!important}.sen-facts .card h3{margin:4px 0 0}.sen-facts .card p{margin:4px 0 0}
 .pillars h3{margin:0}.pillars p{margin:0 0 6px;color:var(--mute);font-size:15px;flex:1}
 .pillars .more{align-self:flex-start;font-size:13px}
 .wo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
@@ -320,7 +318,6 @@ label{display:grid;gap:6px;font-weight:600;color:var(--head)}input,textarea{widt
 <div class="pillars">
 <a class="photo" style="--img:url(sheikh.jpg)" href="https://wa.me/447432075223?text=Salaam%20Alaikum%2C%20I%27m%20messaging%20about%20Ask%20a%20Sheikh%20a%20Question%20on%20the%20Baab-ul-Ilm%20website.%20My%20question%20is%3A%20"><h3>Ask a Sheikh</h3><p>Send your question to Sayyid Muhammad Naqvi on WhatsApp.</p><span class="more">Ask now</span></a>
 <a class="photo" style="--img:url(madressa.jpg);--pos:12% center;--dpos:18% center" href="#about/madressa" data-go="#about/madressa"><h3>Madressa</h3><p>Saturday classes in term time, following the MCE curriculum.</p><span class="more">Find out more</span></a>
-<a class="photo" style="--img:url(seniors.jpg);--pos:38% center;--dpos:38% center" href="#seniors" data-go="#seniors"><h3>Seniors chair exercise</h3><p>Gentle chair-based activity every Tuesday at 10am. Gents only for now.</p><span class="more">Find out more</span></a>
 <a href="#" data-office><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></i><h3>Contact the Jamaat office</h3><p>For example: hall bookings, nikah, funerals, membership, volunteering and more.</p><span class="more">Contact us</span></a>
 </div>
 </div></section>
@@ -642,34 +639,6 @@ fieldset[disabled]{display:none}
 </div>
 
 <!-- GIFT AID STEP -->
-<!-- SENIORS CHAIR EXERCISE -->
-<div data-view="seniors">
-<section class="sec"><div class="wrap" style="max-width:760px">
-<span class="kick">Seniors</span>
-<h1>Light chair activity &amp; exercise</h1>
-<p style="color:var(--mute);font-size:18px">A gentle, friendly session for our seniors, led by Br Shaukat Ali, with chair-based activities and exercises to help you stay active and healthy.</p>
-<div class="sen-img" role="img" aria-label="Seniors doing chair exercises with resistance bands at the Centre"></div>
-<div class="grid sen-facts">
-<div class="card"><div class="kick">When</div><h3>Every Tuesday, 10am</h3></div>
-<div class="card"><div class="kick">Where</div><h3>Baab-ul-Ilm Centre</h3><p>166 Shadwell Lane, LS17 8AD</p></div>
-<div class="card"><div class="kick">Who</div><h3>Gents only for now</h3></div>
-</div>
-<div class="card" style="margin:22px 0 28px;border-left:4px solid var(--acc)"><h3 style="margin-bottom:6px">Please note</h3><p>The session is for gents only for now. The day may change from time to time, so register below and we will let you know of any changes on WhatsApp.</p></div>
-<form id="senform" class="mf" novalidate>
-<fieldset><legend>Register your interest</legend>
-<div class="two2">
-<label>Your full name<input id="se_name" autocomplete="name" required></label>
-<label>Phone number<input id="se_tel" type="tel" autocomplete="tel" required></label>
-</div>
-<label>Anything we should know, such as mobility needs (optional)<textarea id="se_note" rows="2"></textarea></label>
-</fieldset>
-<p class="err" id="seerr" role="alert"></p>
-<p style="margin:0"><button class="btn acc" type="submit" style="min-width:240px">Register on WhatsApp</button></p>
-<p class="note" style="margin:0">This opens WhatsApp with your details ready to send to the Jamaat on 07813 037441.</p>
-</form>
-</div></section>
-</div>
-
 <div data-view="gift-aid">
 <style>
 .ga-ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:26px 0}
@@ -850,7 +819,7 @@ const chev='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><
 const MENU=[['Home','#home'],
  ['About',[['Who we are','#about'],['Visit us','#contact'],['Contact','#contact']]],
  ['Programmes',[["What's on",'#whats-on'],['Prayer times','#prayer-times'],['Watch live','#live'],['Video archive','https://www.youtube.com/@baabulilmleeds/videos'],['WF Planner 2027','https://www.world-federation.org/wp-content/uploads/2026/09/A5-2027-WF-logo-Europe-The-World-Federation-Planner-1.pdf']]],
- ['Services',[['Ask a Sheikh a question','https://wa.me/447432075223?text=Salaam%20Alaikum%2C%20I%27m%20messaging%20about%20Ask%20a%20Sheikh%20a%20Question%20on%20the%20Baab-ul-Ilm%20website.%20My%20question%20is%3A%20'],['Madressa','#about/madressa'],['Seniors chair exercise','#seniors'],['Contact the Jamaat office','office']]],
+ ['Services',[['Ask a Sheikh a question','https://wa.me/447432075223?text=Salaam%20Alaikum%2C%20I%27m%20messaging%20about%20Ask%20a%20Sheikh%20a%20Question%20on%20the%20Baab-ul-Ilm%20website.%20My%20question%20is%3A%20'],['Madressa','#about/madressa'],['Contact the Jamaat office','office']]],
  ['Payments',[['Donate','#donate']]],
  ['Jamaat',[['Our leadership','#about/trustees'],['Forms','#forms'],['Council of European Jamaats','https://www.coej.org'],['The World Federation','https://www.world-federation.org']]]];
 $('navul').innerHTML=MENU.map(([t,l],i)=>typeof l==='string'?`<li><a class="top" href="${l}">${t}</a></li>`:
@@ -920,8 +889,7 @@ if(td){const cur=lon.getHours()*60+lon.getMinutes(),mins=t=>+t.slice(0,2)*60+ +t
  $('strip').innerHTML=items.slice(0,4).map((x,k)=>`<div class="${k===0?'on':''}"><span>${k===0?'Next: ':''}${x[0]}</span>${x[1]}</div>`).join('')}
 
 // weekly programmes + upcoming dates
-const weekly=[[2,'Seniors','Seniors chair exercise','Gentle chair-based activity and exercise at 10am, led by Br Shaukat Ali. Gents only for now.'],
- [4,'Weekly','Thursday night programme',"Du'a Kumayl after Maghrib & Isha prayers, followed by a majlis and niyaz."],
+const weekly=[[4,'Weekly','Thursday night programme',"Du'a Kumayl after Maghrib & Isha prayers, followed by a majlis and niyaz."],
  [5,'Weekly',"Jumu'ah programme","Khutbah and Salat al-Jumu'ah at Dhuhr time, plus the Friday evening programme."],
  [6,'Madressa','Saturday Madressa','Islamic education for children using the MCE curriculum (term time).']];
 $('weekly').innerHTML=weekly.map(w=>`<div class="card"><div class="kick">Every ${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][w[0]]}</div><h3>${w[2]}</h3><p>${w[3]}</p></div>`).join('');
@@ -932,14 +900,13 @@ const DAYTIME=/^(Eid al-Fitr|Eid al-Adha|Day of Arafa|Quds Day|Day of Ashura|Hol
 let all=ev.map(e=>{const day=DAYTIME.test(e[2]),d=new Date(e[0]+'T12:00');if(!day)d.setDate(d.getDate()-1);return{d,t:e[2],s:(day?e[1]:'Eve of '+e[1])+' · WF Planner',c:e[3]||cat(e[2])}}).filter(x=>x.d>=t0);
 const wEnd=new Date(2027,11,31);for(let k=0;;k++){const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+k);if(d>wEnd)break;weekly.forEach(w=>{if(d.getDay()===w[0])all.push({d:new Date(d.getFullYear(),d.getMonth(),d.getDate(),12),t:w[2],s:'',c:w[1],far:k>=14})})}
 all.sort((a,b)=>a.d-b.d);
-const CATS=['All','Weekly','Madressa','Seniors','Celebration','Majlis','Special night'];
+const CATS=['All','Weekly','Madressa','Celebration','Majlis','Special night'];
 const hm=m=>String((m/60|0)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const PROG={Weekly:[[0,'Maghrib & Isha prayers'],[30,"Du'a Kumayl"],[60,'Majlis'],[105,'Niyaz']],
  Celebration:[[0,'Maghrib & Isha prayers'],[30,"Qur'an recitation"],[45,'Mehfil & qasida'],[75,'Talk'],[120,'Dinner']],
  Majlis:[[0,'Maghrib & Isha prayers'],[30,'Ziyarat'],[45,'Majlis'],[90,'Matam & nauha'],[110,'Niyaz']],
  'Special night':[[0,'Maghrib & Isha prayers'],[30,"A'mal & du'as"],[75,'Short talk'],[100,'Niyaz']]};
 function prog(e){const t=day(e.d.getFullYear(),e.d.getMonth(),e.d.getDate());if(!t)return[];const mn=x=>+x.slice(0,2)*60+ +x.slice(3),mg=mn(t[5]),dh=mn(t[3]);
- if(e.c==='Seniors')return[['10:00','Chair activity & exercise']];
  if(e.c==='Madressa')return[['10:00','Registration'],['10:15','Classes'],[hm(dh),'Dhuhr prayers'],[hm(dh+20),'Home time']];
  if(/Jumu/.test(e.t))return[[hm(dh),'Khutbah'],[hm(dh+25),"Salat al-Jumu'ah"],[hm(mg),'Maghrib & Isha prayers'],[hm(mg+30),'Ziyarat & short talk']];
  return(PROG[e.c]||PROG['Special night']).map(([o,n])=>[hm(mg+o),n])}
@@ -987,7 +954,6 @@ $('people').innerHTML=TEAM.map(p=>`<div class="mbr" style="--c:${p[2]}"><div cla
 
 // forms
 $('forms').innerHTML=[['Education','Madressa waiting list','Register your interest in a Saturday Madressa place for your child.','#madressa-enquiry','Join waiting list'],
- ['Seniors','Seniors chair exercise','Every Tuesday at 10am, gents only for now. Register so we can let you know of any changes.','#seniors','Register'],
  ['Enquiries','Contact the Jamaat office','For example: funerals and marhum services, nikah, hall bookings, membership, volunteering and more.','office','Contact us']]
  .map(f=>`<div class="card"><div class="kick">${f[0]}</div><h3>${f[1]}</h3><p>${f[2]}</p><p style="margin-top:14px"><a class="btn out" href="${f[3]==='office'?'#':f[3]}"${f[3]==='office'?' data-office':''}>${f[4]}</a></p></div>`).join('');
 
@@ -1024,13 +990,6 @@ $('qform').onsubmit=e=>{e.preventDefault();const f=e.target;
   '*Special educational needs:* '+(v('q_sen')==='Yes'?'Yes, '+v('q_send'):'No'),'',
   "*Qur'an reading:* "+v('q_quran'),'*Islamic knowledge:* '+v('q_know'),'*Previous Madressa:* '+(v('q_prev')||'None'),'*Can attend every Saturday:* '+v('q_commit'),'',
   '*Parent/guardian:* '+v('q_par'),'*Phone:* '+v('q_tel'),'','I understand this is an expression of interest only and further checks will follow.','Sent via the Baab-ul-Ilm website'].join('\n');
- const a=document.createElement('a');a.href='https://wa.me/'+MEMBER_WA+'?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
-
-// Seniors chair exercise -> WhatsApp (07813 037441)
-$('senform').onsubmit=e=>{e.preventDefault();const f=e.target;
- if(!f.checkValidity()){const bad=f.querySelector('input:invalid');$('seerr').textContent='Please complete: '+bad.closest('label').firstChild.textContent.trim();bad.focus();return}
- $('seerr').textContent='';const v=id=>$(id).value.trim();
- const msg=['Salaam Alaikum,','','I would like to join the *Seniors chair exercise* session (Tuesdays, 10am).','','*Name:* '+v('se_name'),'*Phone:* '+v('se_tel'),v('se_note')?'*Notes:* '+v('se_note'):'','','Sent via the Baab-ul-Ilm website'].filter((x,i,a)=>x||a[i-1]).join('\n');
  const a=document.createElement('a');a.href='https://wa.me/'+MEMBER_WA+'?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
 
 // Contact the Jamaat office -> WhatsApp
@@ -1136,7 +1095,7 @@ const GA_ID='G-W67QTEJDYR';
 const GA_LIVE=/(^|\.)baabulilm\.co\.uk$/.test(location.hostname);
 let gaOn=false;
 function track(name,params){try{if(gaOn&&window.gtag)gtag('event',name,params||{})}catch(e){}}
-const PAGE_NAMES={'thank-you':'Thank you',home:'Home','whats-on':"What's on",'prayer-times':'Prayer times',live:'Watch live',about:'About us',donate:'Donate',forms:'Forms','madressa-enquiry':'Madressa waiting list',seniors:'Seniors chair exercise','gift-aid':'Gift Aid',contact:'Visit & contact',privacy:'Privacy & cookies'};
+const PAGE_NAMES={'thank-you':'Thank you',home:'Home','whats-on':"What's on",'prayer-times':'Prayer times',live:'Watch live',about:'About us',donate:'Donate',forms:'Forms','madressa-enquiry':'Madressa waiting list','gift-aid':'Gift Aid',contact:'Visit & contact',privacy:'Privacy & cookies'};
 function pageView(){if(!gaOn)return;const v0=location.hash.slice(1).split('/')[0];const v=views.includes(v0)?v0:'home';
  track('page_view',{page_title:PAGE_NAMES[v]||v,page_location:location.origin+'/'+(v==='home'?'':v),page_path:'/'+(v==='home'?'':v)})}
 function gaStart(){if(gaOn||!GA_LIVE)return;gaOn=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
@@ -1170,7 +1129,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('a,button');if(!
  else if(el.id&&el.id.startsWith('feat-'))track('programme_card_click',{button:el.id.slice(5),programme:UPNEXT.title});
 },true);
 document.addEventListener('submit',e=>{const f=e.target;if(!f.checkValidity())return;
- const m={nlf:['whatsapp_join_start'],waf:['whatsapp_join_sent',()=>({reason:$('wa_why').value})],qform:['madressa_waitlist_sent'],senform:['seniors_signup_sent'],off:['office_form_sent',()=>({enquiry_type:$('of_type').value})],gaf:['gift_aid_submitted']}[f.id];
+ const m={nlf:['whatsapp_join_start'],waf:['whatsapp_join_sent',()=>({reason:$('wa_why').value})],qform:['madressa_waitlist_sent'],off:['office_form_sent',()=>({enquiry_type:$('of_type').value})],gaf:['gift_aid_submitted']}[f.id];
  if(m)track(m[0],m[1]?m[1]():{})},true);
 $('mon').addEventListener('change',()=>track('prayer_month_change',{month:$('mon').selectedOptions[0].textContent}));
 }

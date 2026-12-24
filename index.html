@@ -1086,8 +1086,7 @@ const UPNEXT={
  upd()})();
 
 // ===== Notice strip under the header (scrolls like a news ticker; hides itself at 'until') =====
-const NOTICE={until:'2026-12-25T15:30:00Z', label:'Heads up',
- html:'<b>Wafat Majlis of Sayyida Zainab (sa)</b> · Friday 25 December · Jumu&#8217;ah at 12:06pm, majlis from 1:15pm'};
+const NOTICE=null;
 (function(){if(!NOTICE||!(Date.now()<new Date(NOTICE.until).getTime()))return;$('ann-k').textContent=NOTICE.label;$('ann-t').innerHTML=NOTICE.html;$('ann-t2').innerHTML=NOTICE.html;$('ann').hidden=false;
  setTimeout(()=>{$('ann').hidden=true},Math.min(new Date(NOTICE.until).getTime()-Date.now(),2147e6))})();
 

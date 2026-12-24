@@ -58,15 +58,15 @@ p{margin:0 0 1em}a{color:inherit}
 @media(max-width:980px){.fp{grid-template-columns:110px minmax(0,1fr)}.fp .sd{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);flex-direction:row;flex-wrap:wrap;align-items:center}.fp .cd{flex:1 1 100%}.fp .sd .btn{width:auto;flex:1 1 180px}.fp .dt b{font-size:44px}}
 @media(max-width:640px){.fp{grid-template-columns:1fr;border-radius:22px}.fp .dt{flex-direction:row;justify-content:flex-start;align-items:baseline;gap:10px;padding:16px 20px}.fp .dt b{font-size:30px}.fp .dt{flex-wrap:wrap;row-gap:6px;text-align:center;justify-content:center}.fp .dt small{color:#fff}.fp .dt i{flex-basis:100%;margin:0;white-space:nowrap}.fp .bd{padding:22px 20px}.fp li{grid-template-columns:62px 13px minmax(0,1fr);gap:0 14px}.fp li::before{left:76px}.fp li::after{left:82px}.fp li span b{display:block}.fp li span b::before{content:none}.fp .sd{padding:20px}}
 .ann{background:#0d2c4d;color:#fff;overflow:hidden}
-.ann .wrap{display:flex;align-items:center;gap:14px;min-height:46px}
+.ann .wrap{display:flex;align-items:center;gap:14px;min-height:40px}.ann .pill:empty{display:none}
 .ann .pill{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:#fff;color:#0d2c4d;padding:5px 11px;border-radius:999px}
 .ann .trk{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
-.ann .run{display:inline-flex;white-space:nowrap;animation:annrun 26s linear infinite;font-size:15px;color:#dbe9f6}
-.ann .run span{padding-right:64px}.ann .run b{color:#fff;font-weight:700}
+.ann .run{display:inline-flex;white-space:nowrap;animation:annrun 30s linear infinite;font-size:14.5px;letter-spacing:.01em;color:#dbe9f6}
+.ann .run span{padding-right:80px}.ann .run b{color:#fff;font-weight:700}
 .ann:hover .run,.ann:focus-within .run{animation-play-state:paused}
 @keyframes annrun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.ann .run{animation:none;white-space:normal;display:block}.ann .run span+span{display:none}.ann .trk{-webkit-mask-image:none;mask-image:none;padding:10px 0}}
-@media(max-width:640px){.ann .run{font-size:14px;animation-duration:20s}}
+@media(max-width:640px){.ann .wrap{min-height:38px}.ann .run{font-size:13.5px;animation-duration:24s}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:8px;font:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:1.5px solid var(--navy);background:var(--navy);color:#fff;transition:background .2s,color .2s}
 .btn:hover{background:var(--deep);border-color:var(--deep)}
 .btn.acc{background:var(--navy);color:#fff}.btn.out{background:none;border-color:var(--navy);color:var(--navy)}.btn.out:hover{background:var(--navy);color:#fff}
@@ -1086,9 +1086,9 @@ const UPNEXT={
  upd()})();
 
 // ===== Notice strip under the header (scrolls like a news ticker; hides itself at 'until') =====
-const NOTICE={until:'2026-12-24T23:59:00Z', label:'Heads up',
+const NOTICE={until:'2026-12-24T23:59:00Z', label:'',
  html:'<b>Tonight: Du&#8217;a Kumayl online only</b> · No in-person Thursday night programme at the Centre · The link will be shared in our WhatsApp group'};
-(function(){if(!NOTICE||!(Date.now()<new Date(NOTICE.until).getTime()))return;$('ann-k').textContent=NOTICE.label;$('ann-t').innerHTML=NOTICE.html;$('ann-t2').innerHTML=NOTICE.html;$('ann').hidden=false;
+(function(){if(!NOTICE||!(Date.now()<new Date(NOTICE.until).getTime()))return;$('ann-k').textContent=NOTICE.label||'';$('ann-t').innerHTML=NOTICE.html;$('ann-t2').innerHTML=NOTICE.html;$('ann').hidden=false;
  setTimeout(()=>{$('ann').hidden=true},Math.min(new Date(NOTICE.until).getTime()-Date.now(),2147e6))})();
 
 // Analytics: Google Analytics 4, only on the live domain and only after the visitor accepts

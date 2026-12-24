@@ -1086,7 +1086,8 @@ const UPNEXT={
  upd()})();
 
 // ===== Notice strip under the header (scrolls like a news ticker; hides itself at 'until') =====
-const NOTICE=null;
+const NOTICE={until:'2026-12-24T23:59:00Z', label:'Heads up',
+ html:'<b>Tonight: Du&#8217;a Kumayl online only</b> · No in-person Thursday night programme at the Centre · The link will be shared in our WhatsApp group'};
 (function(){if(!NOTICE||!(Date.now()<new Date(NOTICE.until).getTime()))return;$('ann-k').textContent=NOTICE.label;$('ann-t').innerHTML=NOTICE.html;$('ann-t2').innerHTML=NOTICE.html;$('ann').hidden=false;
  setTimeout(()=>{$('ann').hidden=true},Math.min(new Date(NOTICE.until).getTime()-Date.now(),2147e6))})();
 

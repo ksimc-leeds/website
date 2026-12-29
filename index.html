@@ -352,6 +352,63 @@ label{display:grid;gap:6px;font-weight:600;color:var(--head)}input,textarea{widt
 <dl><dt>Date</dt><dd>Saturday 2 January</dd><dt>Time</dt><dd>7pm</dd><dt>Reciter</dt><dd>Sayyid Muhammad Naqvi</dd></dl>
 <div class="bt"><a class="btn" id="s3-share" href="#" target="_blank" rel="noopener">Share on WhatsApp</a><a class="btn out" href="#live">Watch live</a></div>
 </div></div></div></section>
+<!-- WILADAT AL-SHA'BAN (auto-hides after 14 Jan 2027) -->
+<section class="shb" id="shb" hidden><div class="wrap"><div class="shc">
+<style>
+@font-face{font-family:Italiana;src:url(fonts/italiana.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Gilda;src:url(fonts/gilda.woff2) format("woff2");font-display:swap}
+@font-face{font-family:CaslonI;src:url(fonts/caslon-400i.woff2) format("woff2");font-style:italic;font-display:swap}
+.shb{padding:8px 0 56px}
+.shc{position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(85% 75% at 35% 35%,#f6eee0 0,#e5d6bb 55%,#cdb690 100%);color:#3b2f20;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);min-height:620px}
+@media(max-width:860px){.shc{grid-template-columns:1fr;min-height:0}}
+.shc>.spk{position:absolute;inset:0;background:url(shaban-speck.svg) 0 0/540px 675px repeat;opacity:.9;pointer-events:none}
+.shc>.wm{position:absolute;right:4%;top:18%;font-family:Amiri,serif;font-size:min(30vw,300px);line-height:1;color:#8a6d3b;opacity:.06;pointer-events:none}
+.shh{grid-column:1/-1;position:relative;text-align:center;padding:42px 20px 6px}
+.shh small{display:block;font-family:Italiana,serif;font-size:clamp(28px,3.4vw,40px);letter-spacing:.22em;color:#26402f;text-transform:uppercase}
+.shh small i{font-style:normal;color:#9a7432;text-transform:none;letter-spacing:.04em}
+.shh h2{margin:-4px 0 0;font-family:Gilda,serif;font-weight:400;font-size:clamp(56px,8.4vw,98px);letter-spacing:.2em;padding-left:.2em;line-height:1.05;color:#fff;text-shadow:0 4px 18px rgba(80,55,20,.35);text-transform:uppercase}
+.shh .ks{display:block;margin-top:2px;font-family:Italiana,serif;font-size:19px;letter-spacing:.5em;padding-left:.5em;text-transform:uppercase;color:#1f170d}
+.star{position:absolute;width:26px;height:26px;margin-left:-6px;margin-top:-4px;background:radial-gradient(closest-side,#fff7d6,rgba(255,220,140,0));animation:tw 2.6s ease-in-out infinite}
+.star:before,.star:after{content:"";position:absolute;left:50%;top:0;width:2px;height:100%;margin-left:-1px;background:linear-gradient(transparent,#ffe9a8,transparent)}.star:after{transform:rotate(90deg)}
+@keyframes tw{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+.shn{position:relative;padding:22px 20px 40px 44px;display:flex;flex-direction:column;gap:20px;justify-content:center}
+@media(max-width:860px){.shn{padding:6px 20px 10px;order:3}}
+.night{position:relative;text-align:center;transition:opacity .4s}
+.night .d{display:inline-block;background:rgba(80,62,40,.78);color:#f6eee0;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:7px}
+.night h3{margin:8px 0 2px;font-family:Gilda,serif;font-weight:400;font-size:clamp(28px,3.2vw,36px);line-height:1.1;color:#2e2416}
+.night p{margin:0;font-family:CaslonI,serif;font-style:italic;font-size:19px;line-height:1.35;color:#45361f}
+.night .tag{display:inline-block;vertical-align:middle;margin-left:8px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#26402f;color:#fff}
+.night.past{opacity:.45}.night.past .tag{background:#8a7a64}
+.shs{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-height:520px}
+@media(max-width:860px){.shs{min-height:0;order:2}}
+.shs img{display:block;width:min(100%,470px);height:auto;margin-top:auto;-webkit-mask-image:linear-gradient(180deg,#000 48%,transparent 90%),linear-gradient(90deg,transparent 0,#000 12%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 48%,transparent 90%),linear-gradient(90deg,transparent 0,#000 12%,#000 86%,transparent 100%);mask-composite:intersect;filter:drop-shadow(0 20px 30px rgba(60,40,15,.25))}
+@media(max-width:860px){.shs img{width:78%}}
+.shs .nm{position:relative;margin:-56px 0 30px;text-align:center}
+@media(max-width:860px){.shs .nm{margin:-36px 0 8px}}
+.shs .nm b{display:block;font-family:Gilda,serif;font-weight:400;font-size:clamp(22px,2.6vw,30px);letter-spacing:.14em;text-transform:uppercase;color:#2e2416}
+.shs .nm em{display:block;margin-top:6px;font-family:Italiana,serif;font-style:normal;font-size:18px;letter-spacing:.3em;text-transform:uppercase;color:#6e521f}
+.shs .nm span{display:none}
+.shf{grid-column:1/-1;position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 20px 36px}
+@media(max-width:860px){.shf{order:4}}
+.shf .btn{background:#3b2f20;border-color:#3b2f20;color:#f6eee0}.shf .btn.out{background:none;color:#3b2f20}
+.dust{position:absolute;inset:0;pointer-events:none}.dust i{position:absolute;bottom:-8px;width:3px;height:3px;border-radius:50%;background:#fff3cf;box-shadow:0 0 6px #ffe7a6;opacity:0;animation:du 11s linear infinite}
+@keyframes du{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-620px);opacity:0}}
+.shb .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.shb .rv.sp2{transform:translateX(40px) scale(.98)}
+.shb.in .rv{opacity:1;transform:none}.shb.in .night.past.rv{opacity:.45}
+@media(prefers-reduced-motion:reduce){.shb .rv{opacity:1;transform:none;transition:none}.star,.dust i{animation:none}.dust{display:none}}
+</style>
+<div class="spk"></div><div class="wm" aria-hidden="true">شعبان</div>
+<div class="dust" aria-hidden="true"><i style="left:8%"></i><i style="left:22%;animation-delay:-4s"></i><i style="left:37%;animation-delay:-8s"></i><i style="left:55%;animation-delay:-2s"></i><i style="left:71%;animation-delay:-6s"></i><i style="left:86%;animation-delay:-9.5s"></i><i style="left:46%;animation-delay:-5s"></i></div>
+<div class="shh"><small class="rv" style="--d:.05s">Wiladat <i>al-</i></small><h2 class="rv" style="--d:.2s">Sha&#8217;ban<span class="star" aria-hidden="true"></span></h2><span class="ks rv" style="--d:.35s">KSIMC of Leeds</span></div>
+<div class="shn" id="shn">
+<div class="night rv" style="--d:.55s" data-day="2027-01-10"><span class="d">Sunday 10 January 2027</span><span class="tag" hidden></span><h3>Imam al-Husayn (a)</h3><p>Programme begins<br>after Salat al-Maghribain</p></div>
+<div class="night rv" style="--d:.8s" data-day="2027-01-11"><span class="d">Monday 11 January 2027</span><span class="tag" hidden></span><h3>Abbas ibn Ali (a)</h3><p>Programme begins<br>at 7:30pm</p></div>
+<div class="night rv" style="--d:1.05s" data-day="2027-01-14"><span class="d">Thursday 14 January 2027</span><span class="tag" hidden></span><h3>Imam Zayn al-Abidin (a)</h3><p>Programme begins at 7:30pm<br>after Du&#8217;a Kumayl</p></div>
+</div>
+<div class="shs"><img class="rv sp2" style="--d:.4s" src="shaban-speaker.webp" alt="Sayed Ali Khalkhali" width="1100" height="1053" loading="lazy"><div class="nm rv" style="--d:1.3s"><b>Sayed Ali Khalkhali</b><em>Speaker &#183; All three nights</em></div></div>
+<div class="shf rv" style="--d:1.5s"><a class="btn" id="shb-share" href="#" target="_blank" rel="noopener">Share on WhatsApp</a><a class="btn out" href="#live">Watch live</a></div>
+</div></div></section>
 <section class="sec" style="padding-bottom:40px"><div class="wrap split">
 <div><span class="kick">About Baab-ul-Ilm</span>
 <h2>A centre built by the community</h2></div>
@@ -1142,6 +1199,19 @@ const NOTICE={until:'2026-12-24T23:59:00Z', label:'',
  const sc=$('s3s'),t=$('s3t');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  sc.addEventListener('pointermove',e=>{const r=sc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.setProperty('--tx',(y*-10)+'deg');t.style.setProperty('--ty',(x*16)+'deg')});
  sc.addEventListener('pointerleave',()=>{t.style.setProperty('--tx','0deg');t.style.setProperty('--ty','0deg')});
+})();
+
+// Wiladat al-Sha'ban section
+(function(){const END=new Date('2027-01-14T23:00:00Z'),now=new Date();if(!(now<END))return;const sec=$('shb');sec.hidden=false;
+ const msg='*Wiladat al-Sha\u2019ban* \u00b7 KSIMC of Leeds\nSpeaker: Sayed Ali Khalkhali (all three nights)\n\n\u2022 Sun 10 Jan \u2013 Imam al-Husayn (a), after Salat al-Maghribain\n\u2022 Mon 11 Jan \u2013 Abbas ibn Ali (a), 7:30pm\n\u2022 Thu 14 Jan \u2013 Imam Zayn al-Abidin (a), 7:30pm after Du\u2019a Kumayl\n\nBaab-ul-Ilm Centre, 166 Shadwell Lane, LS17 8AD\nhttps://www.baabulilm.co.uk';
+ $('shb-share').href='https://wa.me/?text='+encodeURIComponent(msg);
+ const ymd=d=>d.toLocaleDateString('en-CA',{timeZone:'Europe/London'});const today=ymd(now);let nextSet=false;
+ sec.querySelectorAll('.night').forEach(n=>{const d=n.dataset.day,t=n.querySelector('.tag');
+  if(d<today){n.classList.add('past');t.textContent='Done';t.hidden=false}
+  else if(d===today){t.textContent='Tonight';t.hidden=false;nextSet=true}
+  });
+ if(!('IntersectionObserver' in window)){sec.classList.add('in');return}
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){sec.classList.add('in');io.disconnect()}})},{threshold:.2});io.observe(sec);
 })();
 
 // Analytics: Google Analytics 4, only on the live domain and only after the visitor accepts

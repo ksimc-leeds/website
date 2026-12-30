@@ -414,16 +414,16 @@ label{display:grid;gap:6px;font-weight:600;color:var(--head)}input,textarea{widt
 <style>
 @font-face{font-family:Pinyon;src:url(fonts/pinyon.woff2) format("woff2");font-display:swap}
 .jsn{padding:8px 0 56px}
-.jwrap{position:relative;overflow:hidden;border-radius:26px;padding:34px 20px;background:#c9737f}
-@media(max-width:600px){.jwrap{padding:0;border-radius:22px}}
-.jwrap:before{content:"";position:absolute;inset:-40px;background:url(jashn-blur.webp) center/cover;filter:blur(28px) saturate(1.05);transform:scale(1.1)}
+.jwrap{position:relative}
+
+
 .jcard{position:relative;margin:0 auto;max-width:560px;aspect-ratio:1238/1520;container-type:inline-size;overflow:hidden;border-radius:18px;box-shadow:0 30px 60px rgba(90,20,35,.35);color:#fff;text-align:center}
-@media(max-width:600px){.jcard{border-radius:0;box-shadow:none;max-width:none}}
-.jbgi{position:absolute;inset:-3%;background:url(jashn-bg.webp) center/cover;transform:translate(var(--px,0),var(--py,0)) scale(1.08);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:600px){.jcard{max-width:none;border-radius:22px}}
+.jbgi{position:absolute;inset:0 -3% -5% -3%;background-position:center bottom;background:url(jashn-bg.webp) center/cover;transform:translate(var(--px,0),var(--py,0)) scale(1.08);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
 .jsn.in .jbgi{transform:translate(var(--px,0),var(--py,0)) scale(1)}
-.zjh{position:absolute;left:0;right:0;top:2.2%;display:flex;justify-content:center;align-items:center;gap:2.4cqw}
-.zjh img{height:9.6cqw;filter:drop-shadow(0 2px 6px rgba(80,20,30,.35))}
-.zjh>div{text-align:left;text-shadow:0 2px 8px rgba(80,20,30,.4)}.zjh b{display:block;font-size:2.9cqw;font-weight:700}.zjh span{display:block;font-size:1.95cqw;margin-top:.4cqw}
+.zjh{position:absolute;left:0;right:0;top:.9%;display:flex;justify-content:center;align-items:center;gap:2.4cqw}
+.zjh img{height:7.6cqw;filter:drop-shadow(0 2px 6px rgba(80,20,30,.35))}
+.zjh>div{text-align:left;text-shadow:0 2px 8px rgba(80,20,30,.4)}.zjh b{display:block;font-size:2.6cqw;font-weight:700}.zjh span{display:block;font-size:1.8cqw;margin-top:.2cqw}
 .jcard .zjt{margin:0;color:#fff;font-weight:400;letter-spacing:0;position:absolute;left:0;right:0;top:50.5%;font-family:Pinyon,cursive;font-size:8.7cqw;line-height:1.2;white-space:nowrap;text-shadow:0 3px 14px rgba(90,20,35,.45);clip-path:inset(0 100% 0 0);transition:clip-path 2.4s cubic-bezier(.45,.05,.3,1) .5s}
 .jsn.in .jcard .zjt{clip-path:inset(-20% -5% -20% -5%)}
 .zji{position:absolute;left:7.5%;right:7.5%;top:70.6%;display:grid;grid-template-columns:1.18fr 2px 1fr;gap:4cqw;text-align:left;font-weight:600;font-size:2.35cqw;letter-spacing:.02em;line-height:1.75;text-transform:uppercase;text-shadow:0 2px 8px rgba(90,20,35,.45)}
@@ -442,9 +442,9 @@ label{display:grid;gap:6px;font-weight:600;color:var(--head)}input,textarea{widt
 .jpet{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .jpet i{position:absolute;top:-6%;width:2.6cqw;height:1.9cqw;border-radius:80% 0 80% 0;background:radial-gradient(circle at 30% 30%,#ffe3ea,#f29ab0 60%,#d86f88);opacity:.85;animation:jfall linear infinite}
 @keyframes jfall{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(4cqw,28cqw) rotate(90deg)}50%{transform:translate(-3cqw,62cqw) rotate(200deg)}75%{transform:translate(5cqw,95cqw) rotate(290deg)}100%{transform:translate(0,132cqw) rotate(380deg);opacity:0}}
-.jact{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
-@media(max-width:600px){.jact{padding:18px 16px 22px;margin:0}}
-.jact .btn{background:#fff;border-color:#fff;color:#7a2b3a}.jact .btn:hover{background:#ffe3ea}.jact .btn.out{background:none;color:#fff;border-color:rgba(255,255,255,.85)}.jact .btn.out:hover{background:#fff;color:#7a2b3a}
+.jact{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+
+.jact .btn{background:#a8485b;border-color:#a8485b;color:#fff}.jact .btn:hover{background:#8e3a4c;border-color:#8e3a4c}.jact .btn.out{background:none;color:#fff;border-color:rgba(255,255,255,.85)}.jact .btn.out:hover{background:#fff;color:#7a2b3a}
 @media(prefers-reduced-motion:reduce){.jsn .rv,.zjt,.zji i,.jbgi{transition:none}.jsn .rv{opacity:1;transform:none}.zjt{clip-path:none}.zji i{transform:none}.jpet{display:none}}
 </style>
 <div class="jcard" id="jcard">
@@ -1266,6 +1266,8 @@ const NOTICE={until:'2026-12-24T23:59:00Z', label:'',
  if(!('IntersectionObserver' in window)){sec.classList.add('in');return}
  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){sec.classList.add('in');io.disconnect()}})},{threshold:.2});io.observe(sec);
 })();
+
+
 
 // Jashn-e-Sha'baniyya section
 (function(){const END=new Date('2027-01-17T18:00:00Z');if(!(new Date()<END))return;const sec=$('jsn');sec.hidden=false;

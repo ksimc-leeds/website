@@ -417,8 +417,8 @@ label{display:grid;gap:6px;font-weight:600;color:var(--head)}input,textarea{widt
 .jwrap{position:relative}
 .jcard{position:relative;margin:0 auto;max-width:560px;aspect-ratio:1122/1402;container-type:inline-size;overflow:hidden;border-radius:18px;box-shadow:0 30px 60px rgba(60,10,50,.35);color:#fff;text-align:center;background:#5a1a4e}
 @media(max-width:600px){.jcard{border-radius:22px;box-shadow:0 18px 36px rgba(60,10,50,.25)}}
-.jbgi{position:absolute;inset:-3%;background:url(jsb-bg.webp) center/cover;transform:translate(var(--px,0),var(--py,0)) scale(1.07);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
-.jsn.in .jbgi{transform:translate(var(--px,0),var(--py,0)) scale(1)}
+.jbgi{position:absolute;inset:0;background:url(jsb-bg.webp) center/100% 100% no-repeat;transform:scale(1.07);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.jsn.in .jbgi{transform:none}
 .jshine{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(jsb-title-mask.png) center/100% 100% no-repeat;mask:url(jsb-title-mask.png) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%) 0 0/260% 100% no-repeat;mix-blend-mode:screen;opacity:0}
 .jsn.in .jshine{opacity:1;animation:jsh 5.5s ease-in-out 1.2s infinite}
 @keyframes jsh{0%{background-position:120% 0}45%,100%{background-position:-25% 0}}
@@ -1282,9 +1282,6 @@ const NOTICE={until:'2026-12-24T23:59:00Z', label:'',
  const msg='*Jashn-e-Sha\u2019baniyya* \u00b7 Ladies\u2019 Majlis\nZakira Shyrose Dhalla\nSunday 17 January 2027, 2pm\n166 Shadwell Lane, Leeds LS17 8AD\n\nAfter the majlis: Children\u2019s Puppet Show. Parents are welcome to bring their children.\n\nhttps://www.baabulilm.co.uk';
  $('jsn-share').href='https://wa.me/?text='+encodeURIComponent(msg);
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){sec.classList.add('in');io.disconnect()}})},{threshold:.2});io.observe(sec)}else sec.classList.add('in');
- if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('jcard'),bg=c.querySelector('.jbgi');
- c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;bg.style.setProperty('--px',(x*-12)+'px');bg.style.setProperty('--py',(y*-12)+'px')});
- c.addEventListener('pointerleave',()=>{bg.style.setProperty('--px','0px');bg.style.setProperty('--py','0px')});
 })();
 
 // Analytics: Google Analytics 4, only on the live domain and only after the visitor accepts
